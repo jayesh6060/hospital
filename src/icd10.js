@@ -24,10 +24,31 @@ function parseCsvLine(line) {
   return res;
 }
 
+const CORE_ICD10_CODES = [
+  { code: 'G20', kind: 'category', title: 'Parkinson disease' },
+  { code: 'F02.3', kind: 'category', title: 'Dementia in Parkinson disease' },
+  { code: 'G21.1', kind: 'category', title: 'Other drug-induced secondary parkinsonism' },
+  { code: 'G21.4', kind: 'category', title: 'Vascular parkinsonism' },
+  { code: 'G21.9', kind: 'category', title: 'Secondary parkinsonism, unspecified' },
+  { code: 'G25.0', kind: 'category', title: 'Essential tremor' },
+  { code: 'G43.9', kind: 'category', title: 'Migraine, unspecified' },
+  { code: 'J20.9', kind: 'category', title: 'Acute bronchitis, unspecified' },
+  { code: 'J18.9', kind: 'category', title: 'Pneumonia, unspecified' },
+  { code: 'I21.4', kind: 'category', title: 'Non-ST elevation (NSTEMI) myocardial infarction' },
+  { code: 'I10', kind: 'category', title: 'Essential (primary) hypertension' },
+  { code: 'E11.9', kind: 'category', title: 'Type 2 diabetes mellitus without complications' },
+  { code: 'E03.9', kind: 'category', title: 'Hypothyroidism, unspecified' },
+  { code: 'D50.9', kind: 'category', title: 'Iron deficiency anemia, unspecified' },
+  { code: 'N39.0', kind: 'category', title: 'Urinary tract infection, site not specified' },
+  { code: 'I82.40', kind: 'category', title: 'Acute embolism and thrombosis of unspecified deep veins of lower extremity' },
+  { code: 'A49.9', kind: 'category', title: 'Bacterial infection, unspecified' },
+  { code: 'B19.9', kind: 'category', title: 'Unspecified viral hepatitis without hepatic coma' },
+];
+
 function loadIcd10Codes() {
   if (icdCache) return icdCache;
   if (!fs.existsSync(ICD10_CSV)) {
-    icdCache = [];
+    icdCache = CORE_ICD10_CODES;
     return icdCache;
   }
   const lines = fs.readFileSync(ICD10_CSV, 'utf8').split(/\r?\n/);

@@ -128,7 +128,14 @@ def infer_preliminary_tests(disease_name, description=''):
         return DISEASE_PRELIMINARY_TESTS['Gastroenteritis']
     if any(k in low for k in ['joint', 'arthritis', 'bone', 'osteo', 'gout', 'spondyl', 'fracture', 'muscle']):
         return DISEASE_PRELIMINARY_TESTS['Arthritis']
-    if any(k in low for k in ['brain', 'migraine', 'headache', 'seizure', 'epilep', 'neuro', 'panic', 'anxiety', 'depress', 'vertigo', 'parkinson']):
+    if 'parkinson' in low:
+        return [
+            {'name': 'Neurology Movement Disorder Exam (MDS-UPDRS)', 'detail': 'Priority: Routine · Motor, rigidity & gait staging', 'selected': True},
+            {'name': 'Brain MRI (Non-Contrast)', 'detail': 'Radiology · Rule out vascular or structural parkinsonism', 'selected': True},
+            {'name': 'Comprehensive Metabolic Panel (CMP) & TSH', 'detail': 'Lab · Rule out metabolic & thyroid mimics', 'selected': True},
+            {'name': 'DaTscan (Ioflupane I-123 SPECT)', 'detail': 'Nuclear Medicine · Optional if clinically equivocal', 'selected': False},
+        ]
+    if any(k in low for k in ['brain', 'migraine', 'headache', 'seizure', 'epilep', 'neuro', 'panic', 'anxiety', 'depress', 'vertigo']):
         return DISEASE_PRELIMINARY_TESTS['Migraine']
     if any(k in low for k in ['eye', 'conjunctiv', 'glaucoma', 'cataract', 'ear', 'otitis']):
         return [

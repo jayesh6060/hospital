@@ -122,11 +122,57 @@ async function initKaggleTables() {
   `);
 }
 
+async function ensureCoreDiseaseEntries() {
+  const parkinsonSymptoms = [
+    'resting tremor',
+    'bradykinesia',
+    'muscle rigidity',
+    'postural instability',
+    'shuffling gait',
+    'micrographia',
+    'masked facies',
+    'pill rolling tremor',
+    'loss of smell',
+  ];
+  const parkinsonPrecautions = [
+    'Schedule neurology movement disorder follow-up',
+    'Implement fall-prevention & physical therapy',
+    'Maintain consistent medication timing (e.g. Levodopa)',
+    'Monitor swallowing, sleep, and orthostatic blood pressure',
+  ];
+  await db.run(
+    `INSERT INTO kaggle_disease_kb (disease, symptoms_json, description, precautions_json)
+     VALUES (?, ?, ?, ?)
+     ON CONFLICT (disease) DO NOTHING`,
+    "Parkinson's Disease",
+    JSON.stringify(parkinsonSymptoms),
+    'Progressive neurodegenerative movement disorder (ICD-10 G20) characterized by resting tremor, bradykinesia, cogwheel rigidity, and postural instability.',
+    JSON.stringify(parkinsonPrecautions)
+  );
+  const weights = [
+    ['resting tremor', 5],
+    ['bradykinesia', 5],
+    ['muscle rigidity', 4],
+    ['shuffling gait', 4],
+    ['postural instability', 4],
+    ['micrographia', 3],
+    ['pill rolling tremor', 5],
+  ];
+  for (const [sym, wt] of weights) {
+    await db.run(
+      'INSERT INTO kaggle_symptom_weights (symptom, weight) VALUES (?, ?) ON CONFLICT (symptom) DO NOTHING',
+      sym,
+      wt
+    );
+  }
+}
+
 async function ingestKaggleDatasets(force = false) {
   await initKaggleTables();
 
   const existing = await db.get('SELECT COUNT(*) AS cnt FROM kaggle_disease_kb');
   if (Number(existing?.cnt || 0) > 0 && !force) {
+    await ensureCoreDiseaseEntries();
     return getKaggleIngestStats();
   }
 
@@ -247,6 +293,7 @@ async function ingestKaggleDatasets(force = false) {
     }
   });
 
+  await ensureCoreDiseaseEntries();
   return getKaggleIngestStats();
 }
 

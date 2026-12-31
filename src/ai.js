@@ -70,6 +70,13 @@ function recommendMedicationsForDiagnosis(diagnosis = '', allergies = 'None know
       { name: 'Apixaban 10 mg Tablet', instructions: '10 mg orally twice daily for 7 days, then 5 mg twice daily', duration: '30 Days' },
       { name: 'Graduated Compression Stockings', instructions: 'Wear during daytime hours to reduce edema', duration: 'Ongoing' },
     ];
+  } else if (low.includes('parkinson')) {
+    meds = [
+      { name: 'Carbidopa-Levodopa 25/100 mg Tablet', instructions: 'Take 1 tablet orally 3 times daily · Titrate per neurology', duration: '30 Days · Qty: 90' },
+      { name: 'Pramipexole 0.125 mg Tablet', instructions: 'Take 1 tablet orally 3 times daily · Dopamine agonist option', duration: '30 Days · Qty: 90' },
+      { name: 'Rasagiline 1 mg Tablet', instructions: 'Take 1 tablet orally once daily · MAO-B inhibitor', duration: '30 Days · Qty: 30' },
+      { name: 'Physical & Gait Therapy Referral', instructions: 'Balance, bradykinesia & fall-prevention rehabilitation', duration: 'Ongoing · Rehab' },
+    ];
   } else if (low.includes('hypertension')) {
     meds = [
       { name: 'Lisinopril 10 mg Tablet', instructions: '1 tablet orally once daily in the morning', duration: '30 Days · Qty: 30' },
@@ -209,11 +216,61 @@ function predictPreliminaryDiagnosis(complaints = '', vitals = {}, patient = {})
   if (mlResult) {
     requiresEvaluation = Boolean(mlResult.requiresEvaluation);
     evaluationReason = mlResult.evaluationReason || '';
-    predictions.push(...(mlResult.predictions || []));
+    predictions.push(...(mlResult.predictions || []).map((p) => {
+      if (!p.icd10 && String(p.condition || '').toLowerCase().includes('parkinson')) {
+        return { ...p, icd10: 'G20' };
+      }
+      return p;
+    }));
     recommendedMedications = mlResult.recommendedMedications || [];
     recommendedTests = mlResult.recommendedTests || [];
     allergyWarnings = mlResult.allergyWarnings || [];
     modelUsed = mlResult.modelUsed || 'RandomForestClassifier';
+  } else if (
+    text.includes('parkinson') ||
+    text.includes('tremor') ||
+    text.includes('pill-rolling') ||
+    text.includes('pill rolling') ||
+    text.includes('bradykinesia') ||
+    text.includes('rigidity') ||
+    text.includes('cogwheel') ||
+    text.includes('shuffling') ||
+    text.includes('postural instability') ||
+    text.includes('micrographia') ||
+    text.includes('masked face') ||
+    text.includes('masked facies') ||
+    text.includes('slowness of movement') ||
+    text.includes('hypokinesia')
+  ) {
+    predictions.push(
+      {
+        condition: "Parkinson's Disease",
+        icd10: 'G20',
+        confidence: 79,
+        rationale: 'Cardinal motor features (resting tremor, bradykinesia, rigidity, or shuffling gait) align with idiopathic Parkinson disease.',
+      },
+      {
+        condition: 'Essential Tremor',
+        icd10: 'G25.0',
+        confidence: 14,
+        rationale: 'Differentiate symmetric action/postural tremor from asymmetric resting tremor without bradykinesia.',
+      },
+      {
+        condition: 'Drug-Induced / Secondary Parkinsonism',
+        icd10: 'G21.1',
+        confidence: 7,
+        rationale: 'Review dopamine-receptor blocking medications, vascular risk factors, and metabolic mimics.',
+      }
+    );
+    recommendedTests = [
+      { name: 'Neurology Movement Disorder Exam (MDS-UPDRS)', detail: 'Priority: Routine · Motor, rigidity & gait staging', selected: true },
+      { name: 'Brain MRI (Non-Contrast)', detail: 'Radiology · Rule out vascular or structural parkinsonism', selected: true },
+      { name: 'Comprehensive Metabolic Panel (CMP) & TSH', detail: 'Lab · Rule out metabolic, hepatic & thyroid mimics', selected: true },
+      { name: 'DaTscan (Ioflupane I-123 SPECT)', detail: 'Nuclear Medicine · Optional if clinically equivocal', selected: false },
+    ];
+    const rx = recommendMedicationsForDiagnosis("Parkinson's Disease", patient.allergies || 'None known');
+    recommendedMedications = rx.medications;
+    allergyWarnings = rx.allergyWarnings;
   } else if (text.includes('cough') || text.includes('fever') || text.includes('chest') || text.includes('bronch')) {
     predictions.push(
       {
@@ -416,6 +473,20 @@ function analyzeLabReport(parameters = [], title = 'Diagnostic Panel', context =
       { condition: 'Community-Acquired Pneumonia', icd10: 'J18.1', confidence: 85, rationale: 'Pulmonary infiltrate on Chest X-Ray confirms pneumonia.' },
       { condition: 'Acute Bacterial Bronchitis', icd10: 'J20.8', confidence: 10, rationale: 'Consider if airway-predominant without consolidation.' },
       { condition: 'Pleural Effusion', icd10: 'J90', confidence: 5, rationale: 'Assess costophrenic blunting.' }
+    );
+  } else if (
+    abnNames.includes('datscan') ||
+    abnNames.includes('dopamine') ||
+    abnNames.includes('ioflupane') ||
+    abnNames.includes('updrs') ||
+    labText.includes('parkinson') ||
+    labText.includes('striatal') ||
+    labText.includes('substantia nigra')
+  ) {
+    possibilities.push(
+      { condition: "Parkinson's Disease", icd10: 'G20', confidence: 86, rationale: 'Nigrostriatal dopaminergic deficit / MDS-UPDRS clinical findings support idiopathic Parkinson disease.' },
+      { condition: 'Secondary Parkinsonism', icd10: 'G21.9', confidence: 9, rationale: 'Correlate with medication history and structural brain MRI.' },
+      { condition: 'Essential Tremor', icd10: 'G25.0', confidence: 5, rationale: 'Consider if DaTscan uptake is preserved and tremor is predominantly postural.' }
     );
   } else if (abnNames.includes('nitrite') || abnNames.includes('leukocyte') || abnNames.includes('urine')) {
     possibilities.push(
