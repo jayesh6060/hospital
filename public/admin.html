@@ -892,7 +892,9 @@
           searchAdminKaggle();
         } else {
           badge.className = 'inline-flex items-center px-2.5 py-1 rounded bg-warning-container text-on-warning-container font-label text-label-md';
-          badge.textContent = 'Token Saved (' + st.maskedToken + ') · ' + st.message;
+          badge.textContent = st.configured
+            ? 'Token Saved (' + st.maskedToken + ') · ' + st.message
+            : 'Not Configured · ' + st.message;
         }
       } catch (err) {
         badge.textContent = 'Kaggle Error: ' + err.message;
