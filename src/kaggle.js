@@ -157,9 +157,59 @@ async function searchMedicalDatasets(query = 'hospital healthcare') {
   }));
 }
 
+const CURATED_KAGGLE_DATASETS = [
+  {
+    ref: 'noorsaeed/medicine-recommendation-system-dataset',
+    title: 'Medicine Recommendation System Dataset',
+    subtitle: '4,920 clinical samples · 132 symptoms · 41 diseases with descriptions & precautions',
+    url: 'https://www.kaggle.com/datasets/noorsaeed/medicine-recommendation-system-dataset',
+    tags: ['symptom', 'diagnosis', 'medicine', 'disease', 'prescription', 'precaution', 'parkinson', 'fever', 'cough', 'rash', 'diabetes', 'bronchitis'],
+  },
+  {
+    ref: 'dhivyeshrk/diseases-and-symptoms-dataset',
+    title: 'Diseases and Symptoms Dataset',
+    subtitle: '246,512 clinical samples · 377 symptoms · 677 multi-specialty diseases',
+    url: 'https://www.kaggle.com/datasets/dhivyeshrk/diseases-and-symptoms-dataset',
+    tags: ['disease', 'symptom', 'neurology', 'cardiology', 'respiratory', 'parkinson', 'migraine', 'malaria', 'dengue'],
+  },
+  {
+    ref: 'jaderz/hospital-beds-management',
+    title: 'Hospital Beds Management Dataset',
+    subtitle: '208 weekly hospital service capacity, admissions & patient satisfaction records',
+    url: 'https://www.kaggle.com/datasets/jaderz/hospital-beds-management',
+    tags: ['hospital', 'beds', 'icu', 'admissions', 'triage', 'capacity', 'healthcare'],
+  },
+  {
+    ref: 'simaanjali/diabetes-classification-dataset',
+    title: 'Diabetes & Blood Lab Classification Dataset',
+    subtitle: '5,132 blood laboratory records (BMI, Cholesterol, TG, HDL, LDL)',
+    url: 'https://www.kaggle.com/datasets/simaanjali/diabetes-classification-dataset',
+    tags: ['diabetes', 'blood', 'lab', 'cholesterol', 'lipid', 'metabolic', 'glucose'],
+  },
+  {
+    ref: 'who/icd-10-who-codes',
+    title: 'WHO ICD-10 Diagnostic Classification Codes',
+    subtitle: '11,539 standardized clinical diagnosis codes across all medical chapters',
+    url: 'https://www.kaggle.com/search?q=icd-10+who+codes',
+    tags: ['icd', 'icd10', 'diagnosis', 'code', 'classification', 'clinical'],
+  },
+];
+
+function getCuratedKaggleDatasets(query = '') {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return CURATED_KAGGLE_DATASETS;
+  const tokens = q.split(/[^a-z0-9]+/).filter((t) => t.length > 2);
+  const matched = CURATED_KAGGLE_DATASETS.filter((ds) => {
+    const hay = `${ds.ref} ${ds.title} ${ds.subtitle} ${ds.tags.join(' ')}`.toLowerCase();
+    return hay.includes(q) || tokens.some((t) => hay.includes(t));
+  });
+  return matched.length > 0 ? matched : CURATED_KAGGLE_DATASETS;
+}
+
 module.exports = {
   getToken,
   getMaskedToken,
   checkKaggleConnection,
   searchMedicalDatasets,
+  getCuratedKaggleDatasets,
 };

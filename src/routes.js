@@ -6,7 +6,7 @@ const patientExists = id => db.get('SELECT id FROM patients WHERE id = ?', Numbe
 const { db } = require('./db');
 const { verifyPassword, signToken, verifyToken, extractBearerToken } = require('./auth');
 const { predictPreliminaryDiagnosis, analyzeLabReport, answerPatientQuestion, getMlMetrics, recommendMedicationsForDiagnosis } = require('./ai');
-const { checkKaggleConnection, searchMedicalDatasets } = require('./kaggle');
+const { checkKaggleConnection, searchMedicalDatasets, getCuratedKaggleDatasets } = require('./kaggle');
 const { getKaggleIngestStats } = require('./kaggle_ingest');
 const { searchIcd10 } = require('./icd10');
 
@@ -912,7 +912,7 @@ async function handleApiRequest(req, res, urlObj) {
     if (pathname==='/api/doctor/predict' && method==='POST') {
       const body=await parseBody(req);
       if (!body.complaints?.trim()) return invalid(res,'Enter symptoms first.');
-      return sendJson(res,200,predictPreliminaryDiagnosis(body.complaints,{},{}));
+      return sendJson(res,200,await predictPreliminaryDiagnosis(body.complaints,{},{}));
     }
 
     const predictMatch = pathname.match(/^\/api\/consultations\/(\d+)\/predict$/);
@@ -934,7 +934,7 @@ async function handleApiRequest(req, res, urlObj) {
         vitals = {};
       }
       if (!String(complaints).trim()) return invalid(res,'Enter symptoms before requesting a prediction.');
-      const result = predictPreliminaryDiagnosis(complaints, vitals, c);
+      const result = await predictPreliminaryDiagnosis(complaints, vitals, c);
       await db.run(
         `UPDATE consultations SET complaints = ?, vitals_json = ?, ai_predictions_json = ?, recommended_tests_json = ?, current_step = 3, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
         complaints,
@@ -975,7 +975,7 @@ async function handleApiRequest(req, res, urlObj) {
       }
       let vitals = {};
       try { vitals = JSON.parse(c.vitals_json || '{}'); } catch { vitals = {}; }
-      const analysis = analyzeLabReport(params, report ? report.title : 'Diagnostic Panel', {
+      const analysis = await analyzeLabReport(params, report ? report.title : 'Diagnostic Panel', {
         complaints: body.complaints ?? c.complaints,
         vitals,
         patient: { age: c.age, gender: c.gender, allergies: c.allergies },
@@ -1461,6 +1461,43 @@ async function handleApiRequest(req, res, urlObj) {
       const q = urlObj.searchParams.get('q') || 'hospital healthcare';
       const datasets = await searchMedicalDatasets(q);
       return sendJson(res, 200, { query: q, datasets });
+    }
+
+    if (pathname === '/api/kaggle/references' && method === 'GET') {
+      const q = (urlObj.searchParams.get('q') || '').trim();
+      const qLow = q.toLowerCase();
+      const kbRows = await db.all('SELECT disease, symptoms_json, description, precautions_json FROM kaggle_disease_kb ORDER BY id');
+      const tokens = qLow.split(/[^a-z0-9]+/).filter((t) => t.length > 2);
+      const diseaseRefs = kbRows
+        .filter((r) => {
+          if (!qLow) return true;
+          const hay = `${r.disease} ${r.symptoms_json} ${r.description}`.toLowerCase();
+          return hay.includes(qLow) || tokens.some((t) => hay.includes(t));
+        })
+        .slice(0, 6)
+        .map((r) => {
+          let syms = [];
+          let precs = [];
+          try { syms = JSON.parse(r.symptoms_json || '[]'); } catch { syms = []; }
+          try { precs = JSON.parse(r.precautions_json || '[]'); } catch { precs = []; }
+          return {
+            title: r.disease,
+            subtitle: `Kaggle Disease KB · Symptoms: ${syms.slice(0, 5).join(', ')}`,
+            description: r.description || '',
+            precautions: precs,
+            ref: 'noorsaeed/medicine-recommendation-system-dataset',
+            url: 'https://www.kaggle.com/datasets/noorsaeed/medicine-recommendation-system-dataset',
+            source: 'Kaggle Disease KB',
+          };
+        });
+      const curated = getCuratedKaggleDatasets(q).map((d) => ({
+        title: d.title,
+        subtitle: d.subtitle,
+        ref: d.ref,
+        url: d.url,
+        source: 'Ingested Kaggle Dataset',
+      }));
+      return sendJson(res, 200, { query: q, references: [...diseaseRefs, ...curated] });
     }
 
     return sendJson(res, 404, { error: `Unknown API route: ${method} ${pathname}` });
