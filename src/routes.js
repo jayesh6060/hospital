@@ -20,6 +20,27 @@ function sendJson(res, status, data) {
 }
 
 function parseBody(req) {
+  if (Object.prototype.hasOwnProperty.call(req, 'body')) {
+    try {
+      const b = req.body;
+      if (b === undefined || b === null || b === '') {
+        return Promise.resolve({});
+      }
+      if (typeof b === 'string') {
+        const parsed = JSON.parse(b);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          return Promise.reject(new Error('Invalid JSON body'));
+        }
+        return Promise.resolve(parsed);
+      }
+      if (typeof b === 'object' && !Array.isArray(b)) {
+        return Promise.resolve(b);
+      }
+      return Promise.reject(new Error('Invalid JSON body'));
+    } catch {
+      return Promise.reject(new Error('Invalid JSON body'));
+    }
+  }
   return new Promise((resolve, reject) => {
     const chunks = [];
     let size = 0;

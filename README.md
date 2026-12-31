@@ -87,7 +87,7 @@ The diagnostic and prescription engine in `src/ml/train_model.py` and `src/ml/pr
 
 ### Setup & Run
 
-Use Node 24 and Python 3.12 for the bundled SQLite demo. Run `npm ci` and `python -m pip install -r requirements.txt` in your active Python environment. Run the app with that environment on PATH so the server can invoke Python. See [QA report](QA-REPORT.md) for what was tested and release limitations.
+Use Node 24 and Python 3.12 for the bundled SQLite demo. Run `npm ci` and `python -m pip install -r src/ml/requirements.txt` in your active Python environment. Run the app with that environment on PATH so the server can invoke Python. See [QA report](QA-REPORT.md) for what was tested and release limitations.
 
 Set a private, random `MEDTRACK_SECRET` for persistent sessions. If unset, sessions expire on restart. The server adds attachment, notification and session tables on first startup. Existing tokens require a fresh sign-in. Appointment times use UTC. Uploads support PDF, PNG, JPEG, CSV and plain text files up to 3 MiB. Enter measured values separately for clinical analysis.
 The browser loads styles and fonts locally. After changing Tailwind classes in HTML or JavaScript, run `npm run build:css`. Edit shared components in `public/js/interface.js` and `public/css/medtrack.css`. The generated `utilities.css` is included.
