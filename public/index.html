@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedTrack — Hospital Management</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/utilities.css">
+  <link rel="stylesheet" href="/css/medtrack.css">
+  <link rel="icon" href="/images/mark.svg">
+  <script defer src="/js/interface.js"></script>
+</head>
+
+<body class="bg-surface-card text-on-surface font-body antialiased scroll-smooth">
+  <!-- LANDING PAGE VIEW (Reference Editorial Design) -->
+  <div id="landing-view" class="view-animate min-h-screen flex flex-col bg-surface-card">
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-30 bg-surface-card/95 backdrop-blur-md border-b border-border">
+      <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 h-[72px] flex items-center justify-between gap-4">
+        <a class="wordmark" href="#top"><img width="36" height="36" src="/images/mark.svg" alt="">MedTrack</a>
+        <nav id="site-links">
+          <a href="#about">Overview</a><a href="#specialties">Specialties</a><a href="#workflow">Workflow</a><a href="#compliance">Security</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button class="action" onclick="showLoginView()">Sign in <span class="material-symbols-outlined">arrow_forward</span></button>
+          <button id="site-menu" class="md:hidden p-2" aria-label="Menu" aria-controls="site-links" aria-expanded="false"><span class="material-symbols-outlined">menu</span></button>
+        </div>
+      </div>
+    </header>
+    <section id="top">
+      <div class="pitch">
+        <span class="eyebrow"><span class="material-symbols-outlined">ecg_heart</span>Hospital management system</span>
+        <h1>Connected care,<br><em>made simple.</em></h1>
+        <p>Bring patient records, appointments, bed management and AI-assisted consultations together in one clinical workspace.</p>
+        <div class="flex flex-wrap gap-3">
+          <button class="action" onclick="showLoginView()">Get started <span class="material-symbols-outlined">arrow_forward</span></button>
+          <a class="action secondary" href="#workflow"><span class="material-symbols-outlined">account_tree</span>Explore workflow</a>
+        </div>
+      </div>
+      <figure class="care">
+        <img src="/images/clinical-collab.jpg" alt="Two clinicians reviewing a patient chart together">
+        <figcaption><span class="material-symbols-outlined">monitor_heart</span><div>Patient vitals<small>Heart rate</small></div>
+          <svg width="90" height="40" viewBox="0 0 90 40" aria-hidden="true"><path d="M1 23h13l4-6 5 6h9l5-18 6 31 5-13h8l5-7 5 7h22" stroke="#315fee" stroke-linejoin="round" stroke-width="2.5" fill="none"/></svg>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="portals" aria-label="Choose your portal">
+      <button data-role="Admin"><span class="material-symbols-outlined">domain</span><span>Admin portal<small>Manage hospital operations</small></span><span class="material-symbols-outlined">north_east</span></button>
+      <button data-role="Doctor"><span class="material-symbols-outlined">stethoscope</span><span>Doctor portal<small>Review charts and consultations</small></span><span class="material-symbols-outlined">north_east</span></button>
+      <button data-role="Patient"><span class="material-symbols-outlined">person</span><span>Patient portal<small>Access your health records</small></span><span class="material-symbols-outlined">north_east</span></button>
+    </section>
+    <section id="about" class="snap-page bg-surface border-y border-border  py-10 lg:py-12 flex items-center">
+      <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col gap-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-6">
+            <span class="text-label-sm uppercase tracking-wider text-primary-deep font-semibold">Hospital Intelligence</span>
+            <h2 class="font-headline text-3xl sm:text-4xl lg:text-[40px] leading-tight font-bold text-on-surface mt-1.5">
+              From admission to discharge
+            </h2>
+          </div>
+          <p class="lg:col-span-6 text-base leading-relaxed text-text-muted">
+            Check ICU availability, screen symptoms and review allergies before issuing prescriptions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 grid grid-cols-2 gap-5">
+            <div class="rounded-2xl overflow-hidden border border-border shadow-sm h-[220px] sm:h-[260px] bg-surface-card">
+              <img src="/images/clinical-collab.jpg" alt="Doctors reviewing digital vitals" class="w-full h-full object-cover">
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-border shadow-sm h-[220px] sm:h-[260px] bg-surface-card">
+              <img src="/images/clinical-team.jpg" alt="Hospital clinical team walking" class="w-full h-full object-cover">
+            </div>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6 lg:pl-6">
+            <div class="bg-surface-card border border-border rounded-2xl p-7 shadow-sm">
+              <p class="font-headline text-4xl lg:text-[42px] font-bold text-primary-deep tabular-nums">677+</p>
+              <p class="font-title text-title-lg text-on-surface mt-2">ICD-10 Mapped Conditions</p>
+              <p class="text-body-md text-text-muted mt-1.5">Trained on clinical symptom &amp; diagnostic datasets for rapid decision support.</p>
+            </div>
+            <div class="bg-surface-card border border-border rounded-2xl p-7 shadow-sm">
+              <p class="font-headline text-4xl lg:text-[42px] font-bold text-primary-deep tabular-nums">10+</p>
+              <p class="font-title text-title-lg text-on-surface mt-2">Hospital Departments</p>
+              <p class="text-body-md text-text-muted mt-1.5">Seamlessly linking OPD, ICU, Emergency, Diagnostics, and Pharmacy Billing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Tailored Pathways for Every Specialist (Page 3) -->
+    <section id="specialties" class="snap-page max-w-[1360px] mx-auto w-full px-6 sm:px-10 lg:px-14  py-10 lg:py-12 flex flex-col justify-center gap-8">
+      <div class="text-center max-w-2xl mx-auto flex flex-col gap-2.5">
+        <span class="text-label-sm uppercase tracking-wider text-primary-deep font-semibold">Clinical Departments</span>
+        <h2 class="font-headline text-3xl sm:text-4xl lg:text-[40px] font-bold text-on-surface">Tailored Workflows for Every Specialist</h2>
+        <p class="text-base text-text-muted">Designed around real hospital operations—from triage and diagnostic ordering to final sign-off.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="bg-surface-card border border-border rounded-2xl p-7 shadow-sm flex flex-col gap-3.5 hover:border-primary/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-light-aqua text-primary-deep flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">medical_services</span></div>
+          <h3 class="font-title text-title-lg text-on-surface">Internal Medicine</h3>
+          <p class="text-body-md text-text-muted">Guided 8-step consultations with vitals capture, lab correlation, and ICD-10 finalization.</p>
+        </article>
+        <article class="bg-surface-card border border-border rounded-2xl p-7 shadow-sm flex flex-col gap-3.5 hover:border-primary/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-light-aqua text-primary-deep flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">monitor_heart</span></div>
+          <h3 class="font-title text-title-lg text-on-surface">Critical Care &amp; ICU</h3>
+          <p class="text-body-md text-text-muted">Live bed capacity tracking across ICU, General Ward, and Emergency Trauma units.</p>
+        </article>
+        <article class="bg-surface-card border border-border rounded-2xl p-7 shadow-sm flex flex-col gap-3.5 hover:border-primary/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-light-aqua text-primary-deep flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">biotech</span></div>
+          <h3 class="font-title text-title-lg text-on-surface">Diagnostic Lab Suite</h3>
+          <p class="text-body-md text-text-muted">Automated primary &amp; secondary test recommendations with clinician sign-off workflows.</p>
+        </article>
+        <article class="bg-surface-card border border-border rounded-2xl p-7 shadow-sm flex flex-col gap-3.5 hover:border-primary/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-light-aqua text-primary-deep flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">prescriptions</span></div>
+          <h3 class="font-title text-title-lg text-on-surface">Allergy-Safe E-Rx</h3>
+          <p class="text-body-md text-text-muted">Digital prescriptions with automatic allergy screening and clinical rationale documentation.</p>
+        </article>
+        <article class="bg-surface-card border border-border rounded-2xl p-7 shadow-sm flex flex-col gap-3.5 hover:border-primary/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-light-aqua text-primary-deep flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">receipt_long</span></div>
+          <h3 class="font-title text-title-lg text-on-surface">Hospital Billing</h3>
+          <p class="text-body-md text-text-muted">Itemized hospital invoices with lab fees, attending physician charges, and insurance tracking.</p>
+        </article>
+        <article class="bg-surface-card border border-border rounded-2xl p-7 shadow-sm flex flex-col gap-3.5 hover:border-primary/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-light-aqua text-primary-deep flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">person</span></div>
+          <h3 class="font-title text-title-lg text-on-surface">Patient Health Portal</h3>
+          <p class="text-body-md text-text-muted">Patients can view lab reports, understand why medications were prescribed, and book visits.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Three Steps to Your Clinical Workflow (Page 4) -->
+    <section id="workflow" class="snap-page bg-surface border-y border-border  py-10 lg:py-12 flex items-center">
+      <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col gap-12">
+        <div class="text-center max-w-2xl mx-auto flex flex-col gap-2.5">
+          <span class="text-label-sm uppercase tracking-wider text-primary-deep font-semibold">The Workflow</span>
+          <h2 class="font-headline text-3xl sm:text-4xl lg:text-[40px] font-bold text-on-surface">Three Steps to Seamless Care</h2>
+          <p class="text-base text-text-muted">A structured clinical pipeline designed to take patients from intake to verified treatment.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 rounded-3xl overflow-hidden border border-border shadow-md h-[300px] sm:h-[380px] lg:h-[420px] bg-surface-card">
+            <img src="/images/clinical-team.jpg" alt="Hospital workflow team" class="w-full h-full object-cover">
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-7 lg:pl-4">
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-full bg-primary-deep text-white font-title text-title-md flex items-center justify-center shrink-0">01</span>
+              <div>
+                <h3 class="font-title text-[18px] font-semibold text-on-surface">Digital Intake &amp; Vitals Triage</h3>
+                <p class="text-body-md text-text-muted mt-1">Capture allergies, vitals, and chief complaints in seconds with full EMR history access.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-full bg-primary-deep text-white font-title text-title-md flex items-center justify-center shrink-0">02</span>
+              <div>
+                <h3 class="font-title text-[18px] font-semibold text-on-surface">AI Differential &amp; Lab Correlation</h3>
+                <p class="text-body-md text-text-muted mt-1">Run ML symptom screening, order targeted diagnostic tests, and analyze uploaded lab panels.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-full bg-primary-deep text-white font-title text-title-md flex items-center justify-center shrink-0">03</span>
+              <div>
+                <h3 class="font-title text-[18px] font-semibold text-on-surface">Confirmed Diagnosis &amp; E-Prescription</h3>
+                <p class="text-body-md text-text-muted mt-1">Lock in WHO ICD-10 diagnosis codes and issue allergy-checked prescriptions with clear rationale.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Compliance & Integrity (Page 5) -->
+    <section id="compliance" class="snap-page max-w-[1360px] mx-auto w-full px-6 sm:px-10 lg:px-14  py-10 lg:py-12 flex flex-col justify-center gap-8">
+      <div class="text-center max-w-2xl mx-auto flex flex-col gap-2.5">
+        <span class="text-label-sm uppercase tracking-wider text-primary-deep font-semibold">Governance &amp; Security</span>
+        <h2 class="font-headline text-3xl sm:text-4xl lg:text-[40px] font-bold text-on-surface">Clinical safeguards</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="p-6 rounded-2xl bg-surface-card border border-border shadow-sm">
+            <span class="material-symbols-outlined text-[24px] text-primary-deep">shield_lock</span>
+            <h3 class="font-title text-title-lg text-on-surface mt-2.5">Role-Based Access</h3>
+            <p class="text-body-md text-text-muted mt-1">Dedicated workspaces for Hospital Admins, Attending Doctors, and Patients.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface-card border border-border shadow-sm">
+            <span class="material-symbols-outlined text-[24px] text-primary-deep">verified_user</span>
+            <h3 class="font-title text-title-lg text-on-surface mt-2.5">Allergy Safety Checks</h3>
+            <p class="text-body-md text-text-muted mt-1">Automated cross-checks against patient allergies prior to prescription issue.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface-card border border-border shadow-sm">
+            <span class="material-symbols-outlined text-[24px] text-primary-deep">fact_check</span>
+            <h3 class="font-title text-title-lg text-on-surface mt-2.5">Clinician Sign-Off</h3>
+            <p class="text-body-md text-text-muted mt-1">Audit-ready lab report verification and downloadable medical charts.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface-card border border-border shadow-sm">
+            <span class="material-symbols-outlined text-[24px] text-primary-deep">clinical_notes</span>
+            <h3 class="font-title text-title-lg text-on-surface mt-2.5">WHO ICD-10 Standard</h3>
+            <p class="text-body-md text-text-muted mt-1">Standardized diagnostic coding across consultations and billing invoices.</p>
+          </div>
+        </div>
+        <div class="lg:col-span-6 rounded-3xl overflow-hidden border border-border shadow-md h-[300px] sm:h-[380px] lg:h-[420px] bg-surface">
+          <img src="/images/clinical-collab.jpg" alt="Physicians collaborating on clinical review" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Testimonial + Bottom CTA + Footer (Page 6) -->
+    <div id="testimonials" class="snap-page bg-surface border-t border-border  flex flex-col justify-between">
+      <section class="py-10 lg:py-12 flex-1 flex items-center">
+        <div class="max-w-[1360px] mx-auto w-full px-6 sm:px-10 lg:px-14 flex flex-col gap-10">
+        <div class="bg-surface-card border border-border rounded-3xl p-6 sm:p-10 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-4 rounded-2xl overflow-hidden h-[240px] sm:h-[280px] bg-surface">
+            <img src="/images/clinical-hero.jpg" alt="Dr. Elena Vance" class="w-full h-full object-cover">
+          </div>
+          <div class="md:col-span-8 flex flex-col gap-4">
+            <div class="flex items-center gap-1 text-warning">
+              <span class="material-symbols-outlined text-[20px]">star</span>
+              <span class="material-symbols-outlined text-[20px]">star</span>
+              <span class="material-symbols-outlined text-[20px]">star</span>
+              <span class="material-symbols-outlined text-[20px]">star</span>
+              <span class="material-symbols-outlined text-[20px]">star</span>
+            </div>
+            <p class="font-headline text-2xl leading-snug text-on-surface">
+              “MedTrack has transformed our daily rounds—from AI-assisted differential screening to instant lab correlation and transparent e-prescriptions.”
+            </p>
+            <div>
+              <p class="font-title text-title-lg text-on-surface">Dr. Elena Vance, MD, FACP</p>
+              <p class="text-body-md text-text-muted">Attending Physician · Internal Medicine</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center max-w-2xl mx-auto flex flex-col items-center gap-4">
+          <span class="text-label-sm uppercase tracking-wider text-primary-deep font-semibold">Ready to Begin</span>
+          <h2 class="font-headline text-3xl sm:text-4xl lg:text-[40px] font-bold text-on-surface">Begin Your Clinical Session With Confidence</h2>
+          <p class="text-base text-text-muted">Sign in to access your Hospital Admin, Physician, or Patient portal.</p>
+          <button type="button" onclick="showLoginView()" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary-deep text-white hover:bg-on-surface text-[15px] font-semibold shadow-md transition-all">
+            <span>Get Started</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bg-surface-card border-t border-border py-6">
+      <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col sm:flex-row items-center justify-between gap-4 text-body-md text-text-muted">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-primary-deep">local_hospital</span>
+          <span class="font-semibold text-on-surface">MedTrack Clinical Systems</span>
+          <span>· © 2026</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#about" class="hover:text-primary-deep">About</a>
+          <a href="#specialties" class="hover:text-primary-deep">Specialties</a>
+          <a href="#workflow" class="hover:text-primary-deep">Workflow</a>
+          <button type="button" onclick="showLoginView()" class="text-primary-deep font-semibold hover:underline">Portal Sign In</button>
+        </div>
+      </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- LOGIN VIEW (Shown when clicking Get Started) -->
+  <div id="login-view" class="view-animate hidden min-h-screen grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left Editorial Clinical Panel -->
+    <aside class="hidden lg:flex lg:col-span-6 p-4 bg-surface-card">
+      <div
+        class="relative w-full min-h-[480px] rounded-xl overflow-hidden border border-border flex flex-col justify-end bg-on-surface">
+        <img
+          src="/images/clinical-hero.jpg"
+          alt="Physician and patient in a bright clinical care room" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/35 to-primary-deep/30"></div>
+
+        <div class="relative z-10 p-10 flex flex-col gap-3 max-w-lg">
+          <div
+            class="inline-flex items-center gap-2 self-start px-2.5 py-1 rounded bg-on-surface/75 border border-on-primary-deep/25 text-on-primary-deep">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+            <span class="font-label text-label-md">Role-based access</span>
+          </div>
+          <h2 class="font-headline text-headline-lg text-on-primary-deep">
+            Smarter Healthcare. Better Decisions.
+          </h2>
+          <p class="font-body text-body-md text-on-primary-deep/85 text-pretty">
+            Unified inpatient bed management, AI-assisted diagnostics, and electronic medical records built for hospital
+            teams.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Sign In Workspace -->
+    <main class="lg:col-span-6 flex flex-col justify-between px-6 py-8 sm:px-12 lg:px-16 bg-surface-card">
+      <div class="w-full flex items-center justify-between">
+        <button type="button" onclick="showLandingView()" class="inline-flex items-center gap-1.5 text-label-lg text-text-muted hover:text-primary-deep font-medium">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span>Back to Home</span>
+        </button>
+        <div class="inline-flex items-center gap-2.5">
+          <div
+            class="w-8 h-8 rounded-md bg-light-aqua border border-primary flex items-center justify-center text-primary-deep">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_hospital</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-lg text-on-surface tracking-tight leading-none">MedTrack</span>
+            <span class="font-label text-label-sm text-text-muted uppercase mt-0.5">Clinical Portal</span>
+          </div>
+        </div>
+      </div>
+
+      <section aria-label="Sign in form" class="max-w-sm w-full mx-auto flex flex-col gap-6">
+        <header class="flex flex-col gap-1.5">
+          <h1 class="font-headline text-headline-lg text-on-surface">Sign in to MedTrack</h1>
+          <p class="font-body text-body-md text-text-muted">Enter your hospital credentials to access your workspace.
+          </p>
+        </header>
+
+        <!-- Compact Segmented Portal Switcher -->
+        <div class="relative grid grid-cols-3 p-1 rounded-md bg-surface border border-border" role="tablist"
+          aria-label="Select portal role">
+          <span id="role-tab-indicator" aria-hidden="true"
+            class="absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded bg-surface-card border border-border shadow-sm transition-transform duration-surface-enter ease-surface-enter translate-x-0"></span>
+          <button type="button" role="tab" aria-selected="true" onclick="setPortalRole('Admin', 'admin@medtrack.org')"
+            id="role-tab-Admin"
+            class="portal-tab relative z-10 py-1.5 px-2 rounded text-primary-deep font-label text-label-md transition-colors duration-state-change">
+            Admin
+          </button>
+          <button type="button" role="tab" aria-selected="false"
+            onclick="setPortalRole('Doctor', 'e.vance@medtrack.org')" id="role-tab-Doctor"
+            class="portal-tab relative z-10 py-1.5 px-2 rounded text-text-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            Doctor
+          </button>
+          <button type="button" role="tab" aria-selected="false"
+            onclick="setPortalRole('Patient', 'clara.henderson@mail.org')" id="role-tab-Patient"
+            class="portal-tab relative z-10 py-1.5 px-2 rounded text-text-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            Patient
+          </button>
+        </div>
+
+        <div id="login-error"
+          class="hidden p-3 rounded-md bg-error-container text-on-error-container text-body-sm border border-error/30">
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-4" onsubmit="handleLogin(event)">
+          <div class="flex flex-col gap-1.5">
+            <label for="email-input" class="font-label text-label-md text-on-surface">Email address</label>
+            <div class="relative">
+              <span
+                class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2"
+                aria-hidden="true">mail</span>
+              <input id="email-input" type="email" required value="admin@medtrack.org" placeholder="name@hospital.org"
+                class="w-full pl-10 pr-3 py-2.5 rounded-md border border-border-strong bg-surface text-body-md text-on-surface placeholder:text-text-muted focus:border-primary-deep focus:bg-surface-card focus:ring-1 focus:ring-primary-deep transition-colors duration-state-change">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <label for="password-input" class="font-label text-label-md text-on-surface">Password</label>
+              <button type="button" onclick="openResetModal()"
+                class="font-label text-label-md text-primary-deep hover:underline">Forgot password?</button>
+            </div>
+            <div class="relative">
+              <span
+                class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2"
+                aria-hidden="true">lock</span>
+              <input id="password-input" type="password" required value="medtrack123" placeholder="Enter your password"
+                class="w-full pl-10 pr-10 py-2.5 rounded-md border border-border-strong bg-surface text-body-md text-on-surface placeholder:text-text-muted focus:border-primary-deep focus:bg-surface-card focus:ring-1 focus:ring-primary-deep transition-colors duration-state-change">
+              <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-text-muted hover:text-on-surface">
+                <span id="pw-eye-icon" class="material-symbols-outlined text-[18px]"
+                  aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-2 cursor-pointer pt-0.5">
+            <input id="remember-checkbox" type="checkbox" checked
+              class="rounded border-border-strong text-primary-deep focus:ring-primary">
+            <span class="font-body text-body-sm text-text-muted">Keep me signed in on this workstation</span>
+          </label>
+
+          <button type="submit" id="signin-btn"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-primary-deep text-on-primary-deep hover:bg-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-deep shadow-sm transition-colors duration-state-change ease-state-change mt-1">
+            <span class="font-label text-label-lg" id="signin-cta">Sign In</span>
+          </button>
+
+          <p class="text-body-sm text-text-muted text-center">Demo password for all portals: <code
+              class="px-1.5 py-0.5 rounded bg-surface border border-border text-on-surface">medtrack123</code></p>
+        </form>
+      </section>
+
+      <footer class="w-full flex items-center justify-between gap-4 pt-4 border-t border-border text-text-muted">
+        <span class="font-body text-body-sm">© 2026 MedTrack Clinical Systems</span>
+        <a href="mailto:help@medtrack.org"
+          class="inline-flex items-center gap-1.5 text-text-muted hover:text-primary-deep">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+          <span class="font-body text-body-sm">help@medtrack.org</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Password Reset Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface-card border border-border rounded-xl max-w-md w-full p-6 shadow-lg flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-title text-title-lg text-on-surface">Reset password</h3>
+        <button type="button" onclick="closeResetModal()" class="p-1 text-text-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-sm text-text-muted">Enter your MedTrack email to request a security reset link.</p>
+      <input id="reset-email-input" type="email" placeholder="name@medtrack.org"
+        class="w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-body-md">
+      <div id="reset-msg" class="hidden p-2.5 rounded bg-success-container text-on-success-container text-body-sm">
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeResetModal()"
+          class="px-3.5 py-2 rounded-md border border-border text-label-lg">Cancel</button>
+        <button type="button" onclick="submitReset()"
+          class="px-4 py-2 rounded-md bg-primary-deep text-on-primary-deep text-label-lg">Request reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    function showLoginView() {
+      document.documentElement.classList.add('login-active');
+      document.getElementById('landing-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      var emailEl = document.getElementById('email-input');
+      if (emailEl) emailEl.focus();
+    }
+    function showLandingView() {
+      document.documentElement.classList.remove('login-active');
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('landing-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    if (window.location.hash === '#login' || window.location.search.indexOf('login=1') !== -1) {
+      showLoginView();
+    }
+
+    var selectedPortal = 'Admin';
+    function setPortalRole(role, email) {
+      selectedPortal = role;
+      var indicator = document.getElementById('role-tab-indicator');
+      if (indicator) {
+        indicator.classList.remove('translate-x-0', 'translate-x-full', 'translate-x-[200%]');
+        if (role === 'Admin') indicator.classList.add('translate-x-0');
+        else if (role === 'Doctor') indicator.classList.add('translate-x-full');
+        else indicator.classList.add('translate-x-[200%]');
+      }
+      document.querySelectorAll('.portal-tab').forEach(function (tab) {
+        tab.classList.remove('text-primary-deep');
+        tab.classList.add('text-text-muted');
+        tab.setAttribute('aria-selected', 'false');
+      });
+      var active = document.getElementById('role-tab-' + role);
+      if (active) {
+        active.classList.add('text-primary-deep');
+        active.classList.remove('text-text-muted');
+        active.setAttribute('aria-selected', 'true');
+      }
+      document.getElementById('email-input').value = email;
+      document.getElementById('login-error').classList.add('hidden');
+    }
+
+    function togglePassword() {
+      var input = document.getElementById('password-input');
+      var icon = document.getElementById('pw-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      var errEl = document.getElementById('login-error');
+      var btn = document.getElementById('signin-btn');
+      var cta = document.getElementById('signin-cta');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      cta.textContent = 'Signing in...';
+      try {
+        var email = document.getElementById('email-input').value.trim();
+        var password = document.getElementById('password-input').value;
+        var remember = document.getElementById('remember-checkbox').checked;
+        var data = await MedTrackAPI.request('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email: email, password: password, portalRole: selectedPortal })
+        });
+        MedTrackAPI.setSession(data.token, data.user, remember);
+        if (data.user.role === 'admin') window.location.href = '/admin.html';
+        else if (data.user.role === 'doctor') window.location.href = '/doctor.html';
+        else window.location.href = '/patient.html';
+      } catch (err) {
+        errEl.textContent = err.message || 'Sign in failed';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        cta.textContent = 'Sign In';
+      }
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-email-input').value = document.getElementById('email-input').value;
+      document.getElementById('reset-msg').classList.add('hidden');
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+    async function submitReset() {
+      const field = document.getElementById('reset-email-input');
+      field.required = true;
+      if (!field.reportValidity()) return;
+      const msg = document.getElementById('reset-msg');
+      msg.setAttribute('role', 'status');
+      try {
+        await MedTrackAPI.request('/api/auth/reset-password', {
+          method: 'POST',
+          body: JSON.stringify({email: field.value.trim()})
+        });
+        msg.textContent = 'Demo request received. Email delivery is unavailable in this version.';
+      } catch (error) {
+        msg.textContent = error.message || 'Unable to request a reset. Please try again.';
+      }
+      msg.classList.remove('hidden');
+    }
+  </script>
+</body>
+
+</html>

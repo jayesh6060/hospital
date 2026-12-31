@@ -1,0 +1,33 @@
+MedTrack Clinical Suite running at http://localhost:40043 (Local SQLite)
+Checking home
+Checking login
+http://127.0.0.1:40043/admin.html
+Checking Admindashboard
+Checking Adminanalytics
+Checking Adminreports
+Checking Adminpatients
+Checking Admindoctors
+Checking Adminappointments
+Checking Adminbilling
+Checking Adminsettings
+Checking beds
+http://127.0.0.1:40043/patient.html
+Checking Patientdashboard
+Checking Patientprofile
+Checking Patientappointments
+Checking Patientreports
+Checking Patientprescriptions
+Checking Patientai-assistant
+Checking Patienthistory
+Checking Patientbilling
+Checking Patientsettings
+http://127.0.0.1:40043/doctor.html
+Checking Doctordashboard
+Checking Doctorpatients
+Checking Doctorappointments
+Checking Doctorconsultation
+Checking Doctorai-diagnosis
+Checking Doctorreports
+Checking Doctorprescriptions
+Checking Doctorsettings
+PASS

@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedTrack — Bed Management</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/utilities.css">
+  <link rel="stylesheet" href="/css/medtrack.css">
+  <link rel="icon" href="/images/mark.svg">
+  <script defer src="/js/interface.js"></script>
+</head>
+<body class="text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Left Executive Dark-Slate Sidebar -->
+    <aside id="sidebar" class="med-sidebar hidden lg:flex flex-col w-60 shrink-0 min-h-screen transition-all duration-state-change">
+      <div class="h-16 px-5 flex items-center justify-between sidebar-brand-border">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-md bg-light-aqua border border-primary flex items-center justify-center text-primary-deep shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_hospital</span>
+          </div>
+          <div class="sidebar-label flex flex-col">
+            <span class="font-title text-title-md text-on-surface tracking-tight leading-none">MedTrack</span>
+            <span class="text-[10px] text-primary-deep font-semibold tracking-wider uppercase mt-0.5">Bed Control</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleSidebar()" aria-label="Collapse sidebar" class="p-1.5 rounded text-text-muted hover:bg-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_open</span>
+        </button>
+      </div>
+
+      <nav aria-label="Bed Navigation" class="flex-1 px-3 py-4 flex flex-col gap-6 overflow-y-auto">
+        <div class="flex flex-col gap-1">
+          <span class="sidebar-label nav-section-label font-label text-label-sm uppercase px-3 mb-1">Overview</span>
+          <a id="back-dashboard-link" href="/admin.html" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label font-label text-label-lg">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="sidebar-label nav-section-label font-label text-label-sm uppercase px-3 mb-1">Clinical Operations</span>
+          <a href="/beds.html" class="nav-item nav-item-active flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">bed</span>
+            <span class="sidebar-label font-label text-label-lg">Bed Management</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="med-topbar h-16 border-b border-border px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <button type="button" onclick="toggleMobileNav()" aria-label="Open menu" class="lg:hidden p-2 rounded-md border border-border text-text-muted hover:bg-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="bed-search-input" type="search" oninput="loadBeds()" placeholder="Search bed number, ward, or patient name..." aria-label="Search beds" class="w-full pl-9 pr-3 py-1.5 rounded-md border border-border bg-surface text-body-sm text-on-surface placeholder:text-text-muted focus:border-primary-deep focus:bg-surface-card focus:ring-1 focus:ring-primary-deep">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-2.5">
+            <div id="user-initials" class="w-8 h-8 rounded-full bg-light-aqua border border-primary flex items-center justify-center text-primary-deep font-semibold text-label-md">MR</div>
+            <div class="hidden sm:flex flex-col">
+              <span id="user-name" class="font-label text-label-lg text-on-surface leading-tight">Marcus Reid</span>
+              <span id="user-subtitle" class="font-label text-label-md text-text-muted leading-tight">Hospital Admin</span>
+            </div>
+            <button id="btn-sign-out" type="button" title="Sign Out" class="ml-1 p-1.5 rounded-md text-text-muted hover:bg-error-container hover:text-error">
+              <span class="material-symbols-outlined text-[18px]">logout</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <section class="rounded-2xl workspace-intro text-white p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="inline-flex items-center gap-2 self-start px-2.5 py-0.5 rounded-full bg-white/15 text-label-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+              <span>Live census</span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-white tracking-tight">Bed Management &amp; Ward Allocation</h1>
+            <p class="font-body text-body-sm text-white/80">Live bed capacity, ward occupancy progress, and room-level status across all hospital units.</p>
+          </div>
+          <button type="button" onclick="openAllocateModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-soft-teal font-label text-label-lg font-semibold shadow-sm transition-all">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Allocate Bed</span>
+          </button>
+        </section>
+
+        <!-- 6 Summary Cards -->
+        <section id="bed-summary-cards" aria-label="Bed capacity summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch"></section>
+
+        <!-- Visual Bed Availability -->
+        <section aria-label="Visual Bed Availability" class="bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col gap-5">
+          <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-4">
+            <div class="relative inline-grid grid-cols-4 p-1 rounded-md bg-surface border border-border self-start" role="tablist" aria-label="Ward filter">
+              <span id="ward-tab-indicator" aria-hidden="true" class="absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/4)] rounded bg-surface-card border border-border shadow-sm transition-transform duration-surface-enter ease-surface-enter translate-x-0"></span>
+              <button type="button" role="tab" aria-selected="true" onclick="filterWard('all')" class="ward-tab relative z-10 px-2 sm:px-3 py-1.5 rounded text-primary-deep font-label text-label-md transition-colors duration-state-change whitespace-nowrap" data-ward="all">All Wards</button>
+              <button type="button" role="tab" aria-selected="false" onclick="filterWard('ICU')" class="ward-tab relative z-10 px-2 sm:px-3 py-1.5 rounded text-text-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change whitespace-nowrap" data-ward="ICU">ICU</button>
+              <button type="button" role="tab" aria-selected="false" onclick="filterWard('General')" class="ward-tab relative z-10 px-2 sm:px-3 py-1.5 rounded text-text-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change whitespace-nowrap" data-ward="General">General</button>
+              <button type="button" role="tab" aria-selected="false" onclick="filterWard('Emergency')" class="ward-tab relative z-10 px-2 sm:px-3 py-1.5 rounded text-text-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change whitespace-nowrap" data-ward="Emergency">Emergency</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="inline-flex items-center gap-1.5 text-label-md text-on-surface"><span class="w-3 h-3 rounded-sm bg-success-container border border-success inline-block"></span> Available</span>
+              <span class="inline-flex items-center gap-1.5 text-label-md text-on-surface"><span class="w-3 h-3 rounded-sm bg-error-container border border-error inline-block"></span> Occupied</span>
+              <span class="inline-flex items-center gap-1.5 text-label-md text-on-surface"><span class="w-3 h-3 rounded-sm bg-warning-container border border-warning inline-block"></span> Reserved</span>
+            </div>
+          </header>
+
+          <div class="flex justify-between items-center text-body-sm">
+            <button id="bed-prev" class="p-2 border rounded" onclick="loadBeds(bedPage-1)">Previous</button>
+            <span id="bed-range" aria-live="polite"></span>
+            <button id="bed-next" class="p-2 border rounded" onclick="loadBeds(bedPage+1)">Next</button>
+          </div>
+          <div id="bed-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Allocate / Update Bed Modal -->
+  <div id="bed-modal" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface-card border border-border rounded-xl max-w-md w-full p-6 shadow-lg flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 id="bed-modal-title" class="font-title text-title-lg text-on-surface">Allocate / Update Bed</h3>
+        <button type="button" onclick="closeBedModal()" class="p-1 text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-md">Bed Code</label>
+          <input id="bm-code" placeholder="e.g. ICU-03 or GW-102" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-md">Status</label>
+          <select id="bm-status" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">
+            <option value="Occupied">Occupied</option>
+            <option value="Available">Available</option>
+            <option value="Reserved">Reserved</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-md">Patient Name (if Occupied/Reserved)</label>
+          <input id="bm-patient" placeholder="e.g. Clara Henderson" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">
+        </div>
+        <button type="button" onclick="submitBedUpdate()" class="mt-2 px-4 py-2 rounded-md bg-primary-deep text-on-primary-deep text-label-lg">Save Bed Status</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    var bedPage = 1, bedFetch = 0, visibleBeds = [];
+    document.getElementById('bed-search-input').value = new URLSearchParams(location.search).get('q') || '';
+    var currentUser = MedTrackAPI.requireAuth(['admin', 'doctor']);
+    var activeWard = 'all';
+
+    if (currentUser) {
+      document.getElementById('user-initials').textContent = currentUser.initials;
+      document.getElementById('user-name').textContent = currentUser.full_name;
+      document.getElementById('user-subtitle').textContent = currentUser.subtitle;
+      document.getElementById('back-dashboard-link').href = currentUser.role === 'doctor' ? '/doctor.html' : '/admin.html';
+      MedTrackAPI.wireGlobalShell({role:currentUser.role});
+      var urlWard = new URLSearchParams(window.location.search).get('ward');
+      if (urlWard && ['ICU', 'General', 'Emergency'].indexOf(urlWard) !== -1) {
+        filterWard(urlWard);
+      } else {
+        loadBeds();
+      }
+    }
+
+    function filterWard(ward) {
+      activeWard = ward;
+      var indicator = document.getElementById('ward-tab-indicator');
+      if (indicator) {
+        indicator.classList.remove('translate-x-0', 'translate-x-full', 'translate-x-[200%]', 'translate-x-[300%]');
+        if (ward === 'all') indicator.classList.add('translate-x-0');
+        else if (ward === 'ICU') indicator.classList.add('translate-x-full');
+        else if (ward === 'General') indicator.classList.add('translate-x-[200%]');
+        else indicator.classList.add('translate-x-[300%]');
+      }
+      document.querySelectorAll('.ward-tab').forEach(function (tab) {
+        var isMatch = tab.getAttribute('data-ward') === ward;
+        tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        tab.classList.toggle('text-primary-deep', isMatch);
+        tab.classList.toggle('text-text-muted', !isMatch);
+      });
+      loadBeds();
+    }
+
+    async function loadBeds(page=1) {
+      const requestNumber = ++bedFetch;
+      var q = document.getElementById('bed-search-input').value.trim();
+      var data = await MedTrackAPI.request('/api/beds?ward=' + encodeURIComponent(activeWard) + '&q=' + encodeURIComponent(q) + '&limit=24&page='+page);
+      if (requestNumber !== bedFetch) return;
+      bedPage = page;
+      visibleBeds = data.beds;
+      document.getElementById('bed-prev').disabled = page<=1;
+      document.getElementById('bed-next').disabled = page*24>=data.total;
+      document.getElementById('bed-range').textContent = data.total ? ((page-1)*24+1)+'–'+Math.min(page*24,data.total)+' of '+data.total : 'No matching beds';
+      var s = data.summary;
+
+      document.getElementById('bed-summary-cards').innerHTML = [
+        { label: 'Total Beds', right: '<span class="material-symbols-outlined text-[18px] text-primary-deep">apartment</span>', val: s.total, sub: '', pct: 100, bar: 'bg-primary' },
+        { label: 'Available Beds', right: '<span class="px-2 py-0.5 rounded bg-success-container text-on-success-container text-label-sm">' + s.availablePct + '%</span>', val: s.available, sub: '', pct: s.availablePct, bar: 'bg-success' },
+        { label: 'Occupied or reserved', right: '<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container text-label-sm">' + s.occupancyPct + '%</span>', val: s.usedTotal, sub: '', pct: s.occupancyPct, bar: 'bg-error' },
+        { label: 'ICU Beds', right: '<span class="font-label text-label-md text-text-muted tabular-nums">' + s.wards.ICU.used + ' / ' + s.wards.ICU.total + '</span>', val: s.wards.ICU.total, sub: 'total (' + s.wards.ICU.available + ' free)', pct: s.wards.ICU.occupancyPct, bar: 'bg-primary' },
+        { label: 'General Ward Beds', right: '<span class="font-label text-label-md text-text-muted tabular-nums">' + s.wards.General.used + ' / ' + s.wards.General.total + '</span>', val: s.wards.General.total, sub: 'total (' + s.wards.General.available + ' free)', pct: s.wards.General.occupancyPct, bar: 'bg-primary' },
+        { label: 'Emergency Beds', right: '<span class="font-label text-label-md text-text-muted tabular-nums">' + s.wards.Emergency.used + ' / ' + s.wards.Emergency.total + '</span>', val: s.wards.Emergency.total, sub: 'total (' + s.wards.Emergency.available + ' free)', pct: s.wards.Emergency.occupancyPct, bar: 'bg-soft-teal' }
+      ].map(function (c) {
+        return '<article class="bg-surface-card border border-border rounded-lg p-4 shadow-sm flex flex-col justify-between gap-3">' +
+          '<div class="flex items-center justify-between"><span class="font-label text-label-md text-text-muted">' + c.label + '</span>' + c.right + '</div>' +
+          '<p class="font-headline text-headline-lg text-on-surface tabular-nums">' + c.val + (c.sub ? ' <span class="text-body-sm text-text-muted font-normal">' + c.sub + '</span>' : '') + '</p>' +
+          '<div class="w-full h-1.5 rounded-full bg-surface-muted overflow-hidden"><div class="h-full ' + c.bar + ' rounded-full" style="width: ' + c.pct + '%"></div></div></article>';
+      }).join('');
+
+      document.getElementById('bed-grid').innerHTML = data.beds.map(function (b,index) {
+        var bg = b.status === 'Available' ? 'bg-success-container text-on-success-container'
+          : b.status === 'Occupied' ? 'bg-error-container text-on-error-container'
+          : 'bg-warning-container text-on-warning-container';
+        var iconColor = b.status === 'Available' ? 'text-success' : b.status === 'Occupied' ? 'text-error' : 'text-warning';
+        return '<button type="button" onclick="selectBed(' + index + ')"  class="text-left p-3 rounded-md border border-border flex flex-col gap-1 hover:ring-2 hover:ring-primary-deep transition-all ' + bg + '">' +
+          '<div class="flex items-center justify-between w-full"><span class="font-title text-title-md">' + MedTrackAPI.escapeHtml(b.bed_code) + '</span><span class="material-symbols-outlined text-[16px] ' + iconColor + '">bed</span></div>' +
+          '<span class="font-body text-body-sm truncate w-full">' + MedTrackAPI.escapeHtml(b.note || b.status) + '</span></button>';
+      }).join('');
+    }
+
+    function selectBed(index) {
+      const bed = visibleBeds[index];
+      openAllocateModal(bed.bed_code,bed.status,bed.patient_name);
+    }
+    function openAllocateModal(code, status, patient) {
+      document.getElementById('bm-code').value = code || '';
+      document.getElementById('bm-status').value = status || 'Occupied';
+      document.getElementById('bm-patient').value = patient || '';
+      document.getElementById('bed-modal').classList.remove('hidden');
+    }
+    function closeBedModal() {
+      document.getElementById('bed-modal').classList.add('hidden');
+    }
+    async function submitBedUpdate() {
+      try {
+        await MedTrackAPI.request('/api/beds/allocate', {
+          method: 'POST',
+          body: JSON.stringify({
+            bed_code: document.getElementById('bm-code').value.trim(),
+            status: document.getElementById('bm-status').value,
+            patient_name: document.getElementById('bm-patient').value.trim()
+          })
+        });
+        closeBedModal();
+        MedTrackAPI.toast('Bed allocation updated');
+        loadBeds(bedPage);
+      } catch (err) {
+        MedTrackAPI.toast(err.message, 'error');
+      }
+    }
+
+  </script>
+</body></html>
+

@@ -1,0 +1,1400 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedTrack — Admin Dashboard</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/utilities.css">
+  <link rel="stylesheet" href="/css/medtrack.css">
+  <link rel="icon" href="/images/mark.svg">
+  <script defer src="/js/interface.js"></script>
+</head>
+<body class="text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Left Executive Dark-Slate Sidebar -->
+    <aside id="sidebar" class="med-sidebar hidden lg:flex flex-col w-60 shrink-0 min-h-screen transition-all duration-state-change">
+      <div class="h-16 px-5 flex items-center justify-between sidebar-brand-border">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-md bg-light-aqua border border-primary flex items-center justify-center text-primary-deep shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_hospital</span>
+          </div>
+          <div class="sidebar-label flex flex-col">
+            <span class="font-title text-title-md text-on-surface tracking-tight leading-none">MedTrack</span>
+            <span class="text-[10px] text-primary-deep font-semibold tracking-wider uppercase mt-0.5">Admin Suite</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleSidebar()" aria-label="Collapse sidebar" class="p-1.5 rounded text-text-muted hover:bg-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_open</span>
+        </button>
+      </div>
+
+      <nav aria-label="Admin Navigation" class="flex-1 px-3 py-4 flex flex-col gap-6 overflow-y-auto">
+        <div class="flex flex-col gap-1">
+          <span class="sidebar-label nav-section-label font-label text-label-sm uppercase px-3 mb-1">Overview</span>
+          <a href="#dashboard" data-nav="dashboard" onclick="switchAdminTab('dashboard', event)" class="nav-link nav-item nav-item-active flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#analytics" data-nav="analytics" onclick="switchAdminTab('analytics', event)" class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="sidebar-label font-label text-label-lg">Analytics</span>
+          </a>
+          <a href="#reports" data-nav="reports" onclick="switchAdminTab('reports', event)" class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">summarize</span>
+            <span class="sidebar-label font-label text-label-lg">Reports</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="sidebar-label nav-section-label font-label text-label-sm uppercase px-3 mb-1">Clinical Operations</span>
+          <a href="#patients" data-nav="patients" onclick="switchAdminTab('patients', event)" class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">personal_injury</span>
+            <span class="sidebar-label font-label text-label-lg">Patients</span>
+          </a>
+          <a href="#doctors" data-nav="doctors" onclick="switchAdminTab('doctors', event)" class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">medical_services</span>
+            <span class="sidebar-label font-label text-label-lg">Doctors &amp; Staff</span>
+          </a>
+          <a href="#appointments" data-nav="appointments" onclick="switchAdminTab('appointments', event)" class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">calendar_month</span>
+            <span class="sidebar-label font-label text-label-lg">Appointments</span>
+          </a>
+          <a href="/beds.html" class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">bed</span>
+            <span class="sidebar-label font-label text-label-lg">Bed Management</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="sidebar-label nav-section-label font-label text-label-sm uppercase px-3 mb-1">Administration</span>
+          <a href="#billing" data-nav="billing" onclick="switchAdminTab('billing', event)" class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span class="sidebar-label font-label text-label-lg">Billing</span>
+          </a>
+          <a href="#settings" data-nav="settings" onclick="switchAdminTab('settings', event)" class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-label font-label text-label-lg">Settings</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="med-topbar h-16 border-b border-border px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 flex-1 max-w-md relative">
+          <button type="button" onclick="toggleMobileNav()" aria-label="Open menu" class="lg:hidden p-2 rounded-md border border-border text-text-muted hover:bg-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" placeholder="Search patients, doctors, wards, or invoices..." aria-label="Search hospital records" class="w-full pl-9 pr-3 py-1.5 rounded-md border border-border bg-surface text-body-sm text-on-surface placeholder:text-text-muted focus:border-primary-deep focus:bg-surface-card focus:ring-1 focus:ring-primary-deep">
+            <div id="global-search-results" class="hidden absolute left-0 right-0 top-10 bg-surface-card border border-border rounded-lg shadow-lg z-30 max-h-80 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 relative">
+          <button id="btn-notifications" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-card text-text-muted border border-border hover:bg-light-aqua hover:text-primary-deep transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span id="notifications-dot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-deep"></span>
+          </button>
+
+          <div id="notifications-panel" class="hidden absolute right-0 top-12 w-80 bg-surface-card border border-border rounded-lg shadow-lg z-40 overflow-hidden">
+            <div class="px-3.5 py-2.5 border-b border-border flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">Notifications</span>
+              <button type="button" onclick="MedTrackAPI.markAllNotificationsRead()" class="text-label-md text-primary-deep hover:underline">Mark all read</button>
+            </div>
+            <div id="notifications-list" class="max-h-72 overflow-y-auto"></div>
+          </div>
+
+          <button id="btn-header-settings" type="button" aria-label="System settings" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-card text-text-muted border border-border hover:bg-light-aqua hover:text-primary-deep transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+          </button>
+
+          <div class="h-6 w-px bg-border mx-1 hidden sm:block"></div>
+
+          <div class="flex items-center gap-2.5">
+            <div id="user-initials" class="w-8 h-8 rounded-full bg-light-aqua border border-primary flex items-center justify-center text-primary-deep font-semibold text-label-md">MR</div>
+            <div class="hidden sm:flex flex-col">
+              <span id="user-name" class="font-label text-label-lg text-on-surface leading-tight">Marcus Reid</span>
+              <span id="user-subtitle" class="font-label text-label-md text-text-muted leading-tight">Hospital Admin</span>
+            </div>
+            <button id="btn-sign-out" type="button" title="Sign Out" class="ml-1 p-1.5 rounded-md text-text-muted hover:bg-error-container hover:text-error transition-colors">
+              <span class="material-symbols-outlined text-[18px]">logout</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- TAB 1: DASHBOARD -->
+        <div id="tab-dashboard" class="admin-tab flex flex-col gap-6">
+          <section class="rounded-2xl workspace-intro text-white p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <div class="inline-flex items-center gap-2 self-start px-2.5 py-0.5 rounded-full bg-white/15 text-label-sm font-medium">
+                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                <span>Administration</span>
+              </div>
+              <h1 class="font-headline text-headline-lg text-white tracking-tight">Hospital overview</h1>
+              <p class="font-body text-body-sm text-white/80">Real-time census, revenue performance, bed capacity, and administrative approvals.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="exportSummaryCsv()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-soft-teal font-label text-label-lg font-semibold shadow-sm transition-all">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>Export Summary</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 5 KPI Summary Cards -->
+          <section aria-label="Key hospital metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+            <article onclick="switchAdminTab('patients')" class="cursor-pointer h-full bg-surface-card border border-border hover:border-primary hover:bg-light-aqua/20 transition-colors rounded-lg p-4 shadow-sm flex flex-col justify-between gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-text-muted">Total Patients</span>
+                <div class="w-8 h-8 rounded-md bg-light-aqua text-primary-deep flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">group</span></div>
+              </header>
+              <div>
+                <p id="kpi-total-patients" class="font-headline text-headline-lg text-on-surface tabular-nums">14,820</p>
+                <p class="font-body text-body-sm text-text-muted mt-1"><span class="text-primary-deep font-medium">Registered</span> patients</p>
+              </div>
+            </article>
+
+            <article onclick="switchAdminTab('doctors')" class="cursor-pointer h-full bg-surface-card border border-border hover:border-primary hover:bg-light-aqua/20 transition-colors rounded-lg p-4 shadow-sm flex flex-col justify-between gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-text-muted">Total Doctors</span>
+                <div class="w-8 h-8 rounded-md bg-light-aqua text-primary-deep flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">stethoscope</span></div>
+              </header>
+              <div>
+                <p id="kpi-total-doctors" class="font-headline text-headline-lg text-on-surface tabular-nums">186</p>
+                <p class="font-body text-body-sm text-text-muted mt-1"><span id="kpi-active-doctors" class="text-primary-deep font-medium">142</span> on active shift</p>
+              </div>
+            </article>
+
+            <article onclick="switchAdminTab('appointments')" class="cursor-pointer h-full bg-surface-card border border-border hover:border-primary hover:bg-light-aqua/20 transition-colors rounded-lg p-4 shadow-sm flex flex-col justify-between gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-text-muted">Completed visits</span>
+                <div class="w-8 h-8 rounded-md bg-light-aqua text-primary-deep flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">clinical_notes</span></div>
+              </header>
+              <div>
+                <p id="kpi-opd-visits" class="font-headline text-headline-lg text-on-surface tabular-nums">412</p>
+                <p class="font-body text-body-sm text-text-muted mt-1"><span class="text-primary-deep font-medium">Completed</span> today (UTC)</p>
+              </div>
+            </article>
+
+            <article onclick="window.location.href='/beds.html'" class="cursor-pointer h-full bg-surface-card border border-border hover:border-primary hover:bg-light-aqua/20 transition-colors rounded-lg p-4 shadow-sm flex flex-col justify-between gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-text-muted">Available Beds</span>
+                <div class="w-8 h-8 rounded-md bg-light-aqua text-primary-deep flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">bed</span></div>
+              </header>
+              <div>
+                <p id="kpi-available-beds" class="font-headline text-headline-lg text-on-surface tabular-nums">64 <span class="text-body-md text-text-muted font-normal">/ 320</span></p>
+                <p id="kpi-occupancy-pct" class="font-body text-body-sm text-text-muted mt-1">80% overall occupancy</p>
+              </div>
+            </article>
+
+            <article onclick="switchAdminTab('billing')" class="cursor-pointer h-full bg-surface-card border border-border hover:border-primary hover:bg-light-aqua/20 transition-colors rounded-lg p-4 shadow-sm flex flex-col justify-between gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-text-muted">Hospital Revenue</span>
+                <div class="w-8 h-8 rounded-md bg-light-aqua text-primary-deep flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">payments</span></div>
+              </header>
+              <div>
+                <p id="kpi-revenue" class="font-headline text-headline-lg text-on-surface tabular-nums">$842,400</p>
+                <p class="font-body text-body-sm text-text-muted mt-1"><span class="text-primary-deep font-medium">Paid</span> invoices</p>
+              </div>
+            </article>
+          </section>
+
+          <!-- Tabbed Analytics Graph + Bed Occupancy Overview -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <article class="lg:col-span-7 bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+              <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-3">
+                <div class="relative inline-grid grid-cols-2 p-1 rounded-md bg-surface border border-border self-start" role="tablist" aria-label="Analytics graphs">
+                  <span id="tab-indicator" aria-hidden="true" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded bg-surface-card border border-border shadow-sm transition-transform duration-surface-enter ease-surface-enter translate-x-0"></span>
+                  <button type="button" role="tab" aria-selected="true" onclick="switchChartTab('revenue')" id="tab-btn-revenue" class="relative z-10 px-3.5 py-1.5 rounded font-label text-label-lg text-primary-deep transition-colors duration-state-change whitespace-nowrap">Revenue Trend</button>
+                  <button type="button" role="tab" aria-selected="false" onclick="switchChartTab('flow')" id="tab-btn-flow" class="relative z-10 px-3.5 py-1.5 rounded font-label text-label-lg text-text-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Patient Flow</button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="chart-readout" class="font-label text-label-md px-2.5 py-1 rounded bg-light-aqua text-primary-deep tabular-nums">Nov: $842,400</span>
+                  <span id="chart-period-label" class="font-label text-label-md text-text-muted">Monthly history</span>
+                </div>
+              </header>
+
+              <div id="chart-panel-revenue" role="tabpanel" class="w-full overflow-hidden">
+                <svg id="svg-revenue" viewBox="0 0 600 185" class="w-full h-48" role="img" aria-label="Hospital Revenue Trend line chart"></svg>
+              </div>
+
+              <div id="chart-panel-flow" role="tabpanel" class="hidden w-full overflow-hidden">
+                <div class="flex items-center gap-4 mb-2">
+                  <span class="inline-flex items-center gap-1.5 text-label-md text-text-muted"><span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block"></span> Completed visits</span>
+                  <span class="inline-flex items-center gap-1.5 text-label-md text-text-muted"><span class="w-2.5 h-2.5 rounded-sm bg-soft-teal inline-block"></span> Inpatient Admissions</span>
+                </div>
+                <svg id="svg-flow" viewBox="0 0 600 165" class="w-full h-44" role="img" aria-label="Patient Flow weekly bar chart"></svg>
+              </div>
+            </article>
+
+            <article class="lg:col-span-5 bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+              <header class="flex items-center justify-between">
+                <h2 class="font-title text-title-lg text-on-surface">Bed Occupancy Overview</h2>
+                <span id="bed-overview-total" class="font-label text-label-md text-primary-deep tabular-nums">256 / 320 Occupied</span>
+              </header>
+              <div id="bed-overview-bars" class="flex flex-col gap-4 my-auto"></div>
+            </article>
+          </section>
+
+          <!-- Critical Alerts -->
+          <section class="grid grid-cols-1 gap-5">
+            <article class="bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col gap-3">
+              <header class="flex items-center justify-between">
+                <h2 class="font-title text-title-lg text-on-surface">Critical Alerts</h2>
+                <span id="alerts-badge" class="inline-flex items-center px-2 py-0.5 rounded bg-error-container text-on-error-container font-label text-label-sm">2 Active</span>
+              </header>
+              <div id="alerts-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </article>
+          </section>
+
+          <!-- Recent Patient Admissions + Pending Approvals -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <article class="lg:col-span-8 bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col gap-4">
+              <header class="flex items-center justify-between">
+                <h2 class="font-title text-title-lg text-on-surface">Recent Patient Admissions</h2>
+                <button type="button" onclick="switchAdminTab('patients')" class="font-label text-label-md text-primary-deep hover:underline">View all admissions</button>
+              </header>
+              <div class="w-full overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface border-b border-border">
+                    <tr>
+                      <th scope="col" class="px-3 py-2.5 text-text-muted font-label text-label-md uppercase">Patient</th>
+                      <th scope="col" class="px-3 py-2.5 text-text-muted font-label text-label-md uppercase">Ward / Bed</th>
+                      <th scope="col" class="px-3 py-2.5 text-text-muted font-label text-label-md uppercase">Attending</th>
+                      <th scope="col" class="px-3 py-2.5 text-text-muted font-label text-label-md uppercase">Admitted</th>
+                      <th scope="col" class="px-3 py-2.5 text-text-muted font-label text-label-md uppercase">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-admissions-tbody" class="divide-y divide-border"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="lg:col-span-4 bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+              <header class="flex items-center justify-between">
+                <h2 class="font-title text-title-lg text-on-surface">Pending Approvals</h2>
+                <span id="approvals-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-aqua text-primary-deep tabular-nums font-label text-label-sm">3</span>
+              </header>
+              <div id="approvals-container" class="flex flex-col gap-3 flex-1"></div>
+            </article>
+          </section>
+        </div>
+
+        <!-- TAB 2: ANALYTICS -->
+        <div id="tab-analytics" class="admin-tab hidden flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-headline text-headline-lg text-on-surface">Hospital Analytics &amp; Clinical Operations</h1>
+              <p class="font-body text-body-md text-text-muted mt-0.5">Live departmental throughput, inpatient capacity, clinical quality benchmarks, and revenue cycle performance.</p>
+            </div>
+            <button type="button" onclick="exportSummaryCsv()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-surface-card border border-border hover:bg-light-aqua text-label-lg self-start sm:self-auto">
+              <span class="material-symbols-outlined text-[18px]">download</span> Export CSV
+            </button>
+          </div>
+
+          <!-- Hospital Quality & Operations Benchmarks -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-surface-card border border-border rounded-xl p-4 shadow-sm">
+              <span class="text-label-sm uppercase text-text-muted">Avg. Length of Stay (ALOS)</span>
+              <p id="an-kpi-alos" class="font-headline text-headline-lg text-on-surface mt-1 tabular-nums">3.8 Days</p>
+              <span class="text-label-sm text-success font-medium">Discharge data unavailable</span>
+            </div>
+            <div class="bg-surface-card border border-border rounded-xl p-4 shadow-sm">
+              <span class="text-label-sm uppercase text-text-muted">30-Day Readmission Rate</span>
+              <p id="an-kpi-readmit" class="font-headline text-headline-lg text-on-surface mt-1 tabular-nums">4.2%</p>
+              <span class="text-label-sm text-primary-deep font-medium">Discharge data unavailable</span>
+            </div>
+            <div class="bg-surface-card border border-border rounded-xl p-4 shadow-sm">
+              <span class="text-label-sm uppercase text-text-muted">Avg. Lab Turnaround (TAT)</span>
+              <p id="an-kpi-tat" class="font-headline text-headline-lg text-on-surface mt-1 tabular-nums">38 min</p>
+              <span id="an-kpi-signoff" class="text-label-sm text-text-muted">100% clinician sign-off</span>
+            </div>
+            <div class="bg-surface-card border border-border rounded-xl p-4 shadow-sm">
+              <span class="text-label-sm uppercase text-text-muted">Patient satisfaction</span>
+              <p id="an-kpi-sat" class="font-headline text-headline-lg text-primary-deep mt-1 tabular-nums">80.0%</p>
+              <span class="text-label-sm text-text-muted">Imported service data</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-card border border-border rounded-xl p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">Department Performance Breakdown</h2>
+                <p class="text-body-sm text-text-muted">Monthly clinical volume, active bed allocation, and financial performance by service unit.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-light-aqua text-primary-deep text-label-sm font-medium self-start">Current Fiscal Month</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface border-b border-border">
+                  <tr>
+                    <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Department</th>
+                    <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Unit Lead</th>
+                    <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Active Beds</th>
+                    <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Patients Treated</th>
+                    <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">ALOS</th>
+                    <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Paid revenue</th>
+                    <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Bed Utilization</th>
+                    <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Readmission</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-dept-tbody" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-surface-card border border-border rounded-xl p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">Service Line Throughput &amp; Clinical Lab Benchmarks</h2>
+                <p id="kaggle-ingest-summary" class="font-body text-body-sm text-text-muted">Hospital inpatient admissions, satisfaction scores, and laboratory population reference ranges.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface border border-border text-label-sm text-text-muted self-start">Clinical Quality Registry</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="overflow-x-auto border border-border rounded-lg">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface border-b border-border">
+                    <tr>
+                      <th class="px-3 py-2 text-label-md uppercase text-text-muted">Service Line</th>
+                      <th class="px-3 py-2 text-label-md uppercase text-text-muted">Referrals</th>
+                      <th class="px-3 py-2 text-label-md uppercase text-text-muted">Admitted</th>
+                      <th class="px-3 py-2 text-label-md uppercase text-text-muted">HCAHPS Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analytics-kaggle-services" class="divide-y divide-border"></tbody>
+                </table>
+              </div>
+              <div class="overflow-x-auto border border-border rounded-lg">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface border-b border-border">
+                    <tr>
+                      <th class="px-3 py-2 text-label-md uppercase text-text-muted">Diagnostic Biomarker</th>
+                      <th class="px-3 py-2 text-label-md uppercase text-text-muted">Hospital Mean</th>
+                      <th class="px-3 py-2 text-label-md uppercase text-text-muted">Observed Range</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analytics-kaggle-labs" class="divide-y divide-border"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Revenue Cycle & Insurance Payer Mix -->
+          <div class="bg-surface-card border border-border rounded-xl p-5 shadow-sm flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border pb-3">
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface">Revenue Cycle &amp; Insurance Payer Mix</h2>
+                <p class="font-body text-body-sm text-text-muted">Claims distribution, settled billing, and payer category breakdown.</p>
+              </div>
+              <div class="flex items-center gap-3 text-body-sm">
+                <span class="px-2.5 py-1 rounded bg-success-container text-on-success-container font-medium">Collected: <strong id="an-paid-total">$0</strong></span>
+                <span class="px-2.5 py-1 rounded bg-warning-container text-on-warning-container font-medium">Pending AR: <strong id="an-pending-total">$0</strong></span>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface border-b border-border">
+                  <tr>
+                    <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Payer Category</th>
+                    <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Share</th>
+                    <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Claims Processed</th>
+                    <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">MTD Billed Volume</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-payer-tbody" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: REPORTS -->
+        <div id="tab-reports" class="admin-tab hidden flex flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="font-headline text-headline-lg text-on-surface">Clinical &amp; Diagnostic Reports</h1>
+              <p class="font-body text-body-md text-text-muted mt-0.5">All hospital lab panels, diagnostic uploads, and clinician sign-off status.</p>
+            </div>
+            <button type="button" onclick="exportSummaryCsv()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-primary text-on-primary hover:bg-soft-teal text-label-lg">
+              <span class="material-symbols-outlined text-[18px]">download</span> Export Operations CSV
+            </button>
+          </div>
+          <div class="bg-surface-card border border-border rounded-lg p-5 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface border-b border-border">
+                <tr>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Report Title</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Patient</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Ordering Doctor</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Date</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-reports-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4: PATIENTS -->
+        <div id="tab-patients" class="admin-tab hidden flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-headline text-headline-lg text-on-surface">Patients Directory</h1>
+              <p class="font-body text-body-md text-text-muted mt-0.5">Manage inpatient admissions, outpatient records, and attending assignments.</p>
+            </div>
+            <button type="button" onclick="openAddPatientModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-soft-teal text-label-lg">
+              <span class="material-symbols-outlined text-[18px]">person_add</span> Register Patient
+            </button>
+          </div>
+          <div class="bg-surface-card border border-border rounded-lg p-5 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface border-b border-border">
+                <tr>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">MRN</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Patient Name</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Age / Gender</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Ward / Bed</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Attending</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-patients-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 5: DOCTORS & STAFF -->
+        <div id="tab-doctors" class="admin-tab hidden flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-headline text-headline-lg text-on-surface">Doctors &amp; Clinical Staff</h1>
+              <p class="font-body text-body-md text-text-muted mt-0.5">Manage active shift roster, specialties, and medical licensing.</p>
+            </div>
+            <button type="button" onclick="openAddDoctorModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-soft-teal text-label-lg">
+              <span class="material-symbols-outlined text-[18px]">add</span> Add Physician
+            </button>
+          </div>
+          <div id="admin-doctors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- TAB 6: APPOINTMENTS -->
+        <div id="tab-appointments" class="admin-tab hidden flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-headline text-headline-lg text-on-surface">Hospital Appointments</h1>
+              <p class="font-body text-body-md text-text-muted mt-0.5">Schedule and manage OPD consultations and follow-up visits.</p>
+            </div>
+            <button type="button" onclick="openAddApptModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-soft-teal text-label-lg">
+              <span class="material-symbols-outlined text-[18px]">calendar_add_on</span> Schedule Appointment
+            </button>
+          </div>
+          <div class="bg-surface-card border border-border rounded-lg p-5 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface border-b border-border">
+                <tr>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Patient</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Doctor</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Date &amp; Time</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Type / Reason</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Status</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-appts-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 7: BILLING -->
+        <div id="tab-billing" class="admin-tab hidden flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-headline text-headline-lg text-on-surface">Hospital Billing &amp; Invoices</h1>
+              <p class="font-body text-body-md text-text-muted mt-0.5">Track patient invoices, insurance settlements, and hospital revenue.</p>
+            </div>
+            <button type="button" onclick="openCreateInvoiceModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-soft-teal text-label-lg">
+              <span class="material-symbols-outlined text-[18px]">receipt_long</span> New Invoice
+            </button>
+          </div>
+          <div class="bg-surface-card border border-border rounded-lg p-5 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface border-b border-border">
+                <tr>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Invoice #</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Patient</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Description</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Amount</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Due Date</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Status</th>
+                  <th class="px-4 py-2.5 font-label text-label-md uppercase text-text-muted">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-billing-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 8: SETTINGS -->
+        <div id="tab-settings" class="admin-tab hidden flex flex-col gap-6">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">System &amp; Hospital Settings</h1>
+            <p class="font-body text-body-md text-text-muted mt-0.5">Configure hospital thresholds, AI diagnostics, and administrator profile.</p>
+          </div>
+          <form onsubmit="saveAdminSettings(event)" class="bg-surface-card border border-border rounded-lg p-6 shadow-sm max-w-2xl flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label text-label-md text-on-surface">Administrator Name</label>
+                <input id="set-full-name" type="text" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label text-label-md text-on-surface">Contact Phone</label>
+                <input id="set-phone" type="text" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label text-label-md text-on-surface">Hospital Name</label>
+                <input id="set-hospital-name" type="text" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label text-label-md text-on-surface">ICU Alert Threshold (%)</label>
+                <input id="set-icu-threshold" type="number" min="50" max="100" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="set-ai-enabled" type="checkbox" class="rounded border-border-strong text-primary-deep focus:ring-primary">
+              <span class="font-body text-body-md">Enable AI Preliminary Diagnosis &amp; Report Analysis</span>
+            </label>
+            <div class="pt-2">
+              <button type="submit" class="px-4 py-2 rounded-md bg-primary-deep text-on-primary-deep text-label-lg hover:bg-on-surface">Save Configuration</button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4 overflow-y-auto">
+    <div id="admin-modal-card" class="bg-surface-card border border-border rounded-xl max-w-md w-full p-6 shadow-lg flex flex-col gap-4 my-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="admin-modal-title" class="font-title text-title-lg text-on-surface">Modal</h3>
+        <button type="button" onclick="closeAdminModal()" class="p-1 text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div id="admin-modal-body" class="flex flex-col gap-3"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    var currentUser = MedTrackAPI.requireAuth(['admin']);
+    var adminOverviewCache = null;
+
+    if (currentUser) {
+      document.getElementById('user-initials').textContent = currentUser.initials || 'MR';
+      document.getElementById('user-name').textContent = currentUser.full_name;
+      document.getElementById('user-subtitle').textContent = currentUser.subtitle || 'Hospital Admin';
+      MedTrackAPI.wireGlobalShell({
+        role: 'admin',
+        onOpenSettings: function () { switchAdminTab('settings'); }
+      });
+      loadAdminDashboard();
+    }
+
+    function switchAdminTab(tab, e) {
+      if (e) e.preventDefault();
+      document.querySelectorAll('.admin-tab').forEach(function (el) { el.classList.add('hidden'); });
+      var target = document.getElementById('tab-' + tab);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(function (link) {
+        var isMatch = link.getAttribute('data-nav') === tab;
+        if (isMatch) {
+          link.className = 'nav-link nav-item nav-item-active flex items-center gap-3 px-3 py-2 rounded-md';
+        } else {
+          link.className = 'nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md';
+        }
+      });
+
+      if (tab === 'dashboard') loadAdminDashboard();
+      else if (tab === 'analytics') loadAdminAnalytics();
+      else if (tab === 'reports') loadAdminReports();
+      else if (tab === 'patients') loadAdminPatients();
+      else if (tab === 'doctors') loadAdminDoctors();
+      else if (tab === 'appointments') loadAdminAppointments();
+      else if (tab === 'billing') loadAdminBilling();
+      else if (tab === 'settings') loadAdminSettings();
+    }
+
+    function showChartReadout(text) {
+      var el = document.getElementById('chart-readout');
+      if (el) el.textContent = text;
+    }
+
+    function switchChartTab(tab) {
+      var isRev = tab === 'revenue';
+      var indicator = document.getElementById('tab-indicator');
+      var panelRev = document.getElementById('chart-panel-revenue');
+      var panelFlow = document.getElementById('chart-panel-flow');
+      var btnRev = document.getElementById('tab-btn-revenue');
+      var btnFlow = document.getElementById('tab-btn-flow');
+      if (indicator) {
+        indicator.classList.toggle('translate-x-0', isRev);
+        indicator.classList.toggle('translate-x-full', !isRev);
+      }
+      btnRev.setAttribute('aria-selected', isRev ? 'true' : 'false');
+      btnFlow.setAttribute('aria-selected', isRev ? 'false' : 'true');
+      btnRev.className = isRev
+        ? 'relative z-10 px-3.5 py-1.5 rounded font-label text-label-lg text-primary-deep transition-colors duration-state-change whitespace-nowrap'
+        : 'relative z-10 px-3.5 py-1.5 rounded font-label text-label-lg text-text-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap';
+      btnFlow.className = !isRev
+        ? 'relative z-10 px-3.5 py-1.5 rounded font-label text-label-lg text-primary-deep transition-colors duration-state-change whitespace-nowrap'
+        : 'relative z-10 px-3.5 py-1.5 rounded font-label text-label-lg text-text-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap';
+
+      panelRev.classList.toggle('hidden', !isRev);
+      panelFlow.classList.toggle('hidden', isRev);
+      document.getElementById('chart-period-label').textContent = isRev ? 'Monthly history' : 'Weekly history';
+      if (adminOverviewCache) {
+        if (isRev) {
+          var lastRev = adminOverviewCache.revenueTrend[adminOverviewCache.revenueTrend.length - 1];
+          if (lastRev) showChartReadout(lastRev.month_label + ': $' + Number(lastRev.revenue).toLocaleString());
+        } else {
+          var thu = adminOverviewCache.patientFlow[3] || adminOverviewCache.patientFlow[0];
+          if (thu) showChartReadout(thu.day_label + ': ' + thu.opd_visits + ' OPD · ' + thu.admissions + ' Adm');
+        }
+      }
+    }
+
+    function renderCharts(revTrend, flow) {
+      var revSvg = document.getElementById('svg-revenue');
+      if (!revTrend.length) {
+        revSvg.innerHTML='<text x="20" y="80">No revenue history</text>';
+        showChartReadout('No revenue history');
+      } else {
+      var pts = revTrend.map(function (r, idx) {
+        var x = 65 + idx * 100;
+        var y = Math.round(145 - ((r.revenue - 450000) / 450000) * 120);
+        y = Math.max(25, Math.min(140, y));
+        return { x: x, y: y, label: r.month_label, rev: r.revenue };
+      });
+      var polyPoints = pts.map(function (p) { return p.x + ',' + p.y; }).join(' ');
+      var areaPoints = polyPoints + ' ' + pts[pts.length - 1].x + ',145 ' + pts[0].x + ',145';
+      revSvg.innerHTML =
+        '<line x1="40" y1="25" x2="585" y2="25" stroke="#E9EEF2" stroke-width="1"></line>' +
+        '<line x1="40" y1="65" x2="585" y2="65" stroke="#E9EEF2" stroke-width="1"></line>' +
+        '<line x1="40" y1="105" x2="585" y2="105" stroke="#E9EEF2" stroke-width="1"></line>' +
+        '<line x1="40" y1="145" x2="585" y2="145" stroke="#E9EEF2" stroke-width="1"></line>' +
+        '<text x="4" y="29" fill="#4c5b78" font-size="11" font-family="Inter, sans-serif">$900k</text>' +
+        '<text x="4" y="69" fill="#4c5b78" font-size="11" font-family="Inter, sans-serif">$750k</text>' +
+        '<text x="4" y="109" fill="#4c5b78" font-size="11" font-family="Inter, sans-serif">$600k</text>' +
+        '<text x="4" y="149" fill="#4c5b78" font-size="11" font-family="Inter, sans-serif">$450k</text>' +
+        '<polygon points="' + areaPoints + '" fill="#ebf1ff"></polygon>' +
+        '<polyline fill="none" stroke="#507df5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="' + polyPoints + '"></polyline>' +
+        pts.map(function (p, i) {
+          var isLast = i === pts.length - 1;
+          return '<circle cx="' + p.x + '" cy="' + p.y + '" r="5" fill="' + (isLast ? '#507df5' : '#FFFFFF') + '" stroke="#2049c8" stroke-width="2" class="cursor-pointer" onmouseenter="showChartReadout(\'' + p.label + ': $' + Number(p.rev).toLocaleString() + '\')"></circle>' +
+            '<text x="' + (p.x - 10) + '" y="170" fill="' + (isLast ? '#102144' : '#4c5b78') + '" font-size="11" font-weight="' + (isLast ? '600' : '400') + '" font-family="Inter, sans-serif">' + p.label + '</text>';
+        }).join('');
+
+      }
+      var flowSvg = document.getElementById('svg-flow');
+      flowSvg.innerHTML =
+        '<line x1="20" y1="20" x2="580" y2="20" stroke="#E9EEF2" stroke-width="1"></line>' +
+        '<line x1="20" y1="60" x2="580" y2="60" stroke="#E9EEF2" stroke-width="1"></line>' +
+        '<line x1="20" y1="100" x2="580" y2="100" stroke="#E9EEF2" stroke-width="1"></line>' +
+        '<line x1="20" y1="135" x2="580" y2="135" stroke="#E9EEF2" stroke-width="1"></line>' +
+        flow.map(function (d, idx) {
+          var x = 45 + idx * 90;
+          var h1 = Math.max(20, Math.round((d.opd_visits / 450) * 115));
+          var h2 = Math.max(15, Math.round((d.admissions / 450) * 115));
+          return '<g class="cursor-pointer" onmouseenter="showChartReadout(\'' + d.day_label + ': ' + d.opd_visits + ' OPD · ' + d.admissions + ' Adm\')">' +
+            '<rect x="' + x + '" y="' + (135 - h1) + '" width="22" height="' + h1 + '" rx="3" fill="#507df5"></rect>' +
+            '<rect x="' + (x + 26) + '" y="' + (135 - h2) + '" width="22" height="' + h2 + '" rx="3" fill="#c3d6ff"></rect>' +
+            '<text x="' + (x + 13) + '" y="156" fill="#4c5b78" font-size="11" font-family="Inter, sans-serif">' + d.day_label + '</text></g>';
+        }).join('');
+    }
+
+    async function loadAdminDashboard() {
+      try {
+        var data = await MedTrackAPI.request('/api/admin/overview');
+        adminOverviewCache = data;
+        var k = data.kpis;
+        document.getElementById('kpi-total-patients').textContent = Number(k.totalPatients).toLocaleString();
+        document.getElementById('kpi-total-doctors').textContent = k.totalDoctors;
+        document.getElementById('kpi-active-doctors').textContent = k.activeDoctors;
+        document.getElementById('kpi-opd-visits').textContent = k.opdVisits;
+        document.getElementById('kpi-available-beds').innerHTML = k.availableBeds + ' <span class="text-body-md text-text-muted font-normal">/ ' + k.totalBeds + '</span>';
+        document.getElementById('kpi-occupancy-pct').textContent = k.occupancyPct + '% overall occupancy';
+        document.getElementById('kpi-revenue').textContent = '$' + Number(k.hospitalRevenue).toLocaleString();
+
+        var lastRev = data.revenueTrend[data.revenueTrend.length - 1];
+        if (lastRev) showChartReadout(lastRev.month_label + ': $' + Number(lastRev.revenue).toLocaleString());
+        renderCharts(data.revenueTrend, data.patientFlow);
+
+        var bs = data.bedSummary;
+        document.getElementById('bed-overview-total').textContent = bs.usedTotal + ' / ' + bs.total + ' in use';
+        var wardItems = [
+          { label: 'Intensive Care Unit (ICU)', w: bs.wards.ICU, color: 'bg-primary' },
+          { label: 'General Medical Ward', w: bs.wards.General, color: 'bg-primary' },
+          { label: 'Emergency & Trauma Bay', w: bs.wards.Emergency, color: 'bg-soft-teal' }
+        ];
+        document.getElementById('bed-overview-bars').innerHTML = wardItems.map(function (item) {
+          return '<div class="flex flex-col gap-1.5"><div class="flex items-center justify-between"><span class="font-body text-body-sm text-on-surface font-medium">' +
+            item.label + '</span><span class="font-body text-body-sm text-text-muted tabular-nums">' + item.w.used + ' / ' + item.w.total + ' beds (' + item.w.occupancyPct + '%)</span></div>' +
+            '<div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full ' + item.color + ' rounded-full" style="width: ' + item.w.occupancyPct + '%"></div></div></div>';
+        }).join('');
+
+        document.getElementById('alerts-badge').textContent = data.alerts.length + ' Active';
+        document.getElementById('alerts-container').innerHTML = data.alerts.length === 0
+          ? '<p class="text-body-sm text-text-muted">All critical alerts resolved.</p>'
+          : data.alerts.map(function (a) {
+              var isErr = a.severity === 'error';
+              return '<div class="flex items-start gap-3 p-3 rounded-md ' + (isErr ? 'bg-error-container/50' : 'bg-warning-container/60') + ' border border-border">' +
+                '<span class="material-symbols-outlined text-[18px] ' + (isErr ? 'text-error' : 'text-warning') + ' mt-0.5 shrink-0">' + (isErr ? 'warning' : 'science') + '</span>' +
+                '<div class="flex-1 min-w-0"><p class="font-title text-title-md text-on-surface">' + MedTrackAPI.escapeHtml(a.title) + '</p>' +
+                '<p class="font-body text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(a.description) + '</p></div>' +
+                '<button type="button" onclick="resolveAlert(' + a.id + ')" class="text-label-md text-primary-deep hover:underline shrink-0">Resolve</button></div>';
+            }).join('');
+
+        document.getElementById('recent-admissions-tbody').innerHTML = data.recentAdmissions.slice(0, 5).map(function (p) {
+          var badge = p.status === 'Stable' ? 'bg-success-container text-on-success-container'
+            : p.status === 'Observation' ? 'bg-error-container text-on-error-container'
+            : 'bg-warning-container text-on-warning-container';
+          return '<tr class="hover:bg-surface"><td class="px-3 py-3 font-medium">' + MedTrackAPI.escapeHtml(p.full_name) + '</td>' +
+            '<td class="px-3 py-3 text-text-muted text-body-sm">' + MedTrackAPI.escapeHtml(p.ward_bed) + '</td>' +
+            '<td class="px-3 py-3 text-text-muted text-body-sm">' + MedTrackAPI.escapeHtml(p.attending_name || 'Dr. Elena Vance') + '</td>' +
+            '<td class="px-3 py-3 text-text-muted tabular-nums text-body-sm">' + MedTrackAPI.escapeHtml(p.admitted_at) + '</td>' +
+            '<td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded ' + badge + ' text-label-sm">' + MedTrackAPI.escapeHtml(p.status) + '</span></td></tr>';
+        }).join('');
+
+        document.getElementById('approvals-count-badge').textContent = data.approvals.length;
+        document.getElementById('approvals-container').innerHTML = data.approvals.length === 0
+          ? '<p class="text-body-sm text-text-muted">No pending approvals.</p>'
+          : data.approvals.map(function (ap) {
+              var isApprove = ap.action_label === 'Approve';
+              return '<div class="p-3 rounded-md border border-border flex items-center justify-between gap-3"><div>' +
+                '<p class="font-title text-title-md text-on-surface">' + MedTrackAPI.escapeHtml(ap.title) + '</p>' +
+                '<p class="font-body text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(ap.subtitle) + '</p></div>' +
+                '<button type="button" onclick="handleApproval(' + ap.id + ', \'' + (isApprove ? 'Approved' : 'Reviewed') + '\')" class="px-2.5 py-1 rounded ' +
+                (isApprove ? 'bg-primary text-on-primary hover:bg-soft-teal' : 'border border-border text-on-surface hover:bg-light-aqua') +
+                ' text-label-md font-medium shrink-0">' + MedTrackAPI.escapeHtml(ap.action_label) + '</button></div>';
+            }).join('');
+      } catch (err) {
+        MedTrackAPI.toast(err.message, 'error');
+      }
+    }
+
+    async function handleApproval(id, status) {
+      await MedTrackAPI.request('/api/admin/approvals/' + id + '/action', {
+        method: 'POST',
+        body: JSON.stringify({ status: status })
+      });
+      MedTrackAPI.toast('Request marked as ' + status);
+      loadAdminDashboard();
+    }
+
+    async function resolveAlert(id) {
+      await MedTrackAPI.request('/api/admin/alerts/' + id + '/resolve', { method: 'POST' });
+      MedTrackAPI.toast('Alert resolved');
+      loadAdminDashboard();
+    }
+
+    async function exportSummaryCsv() {
+      try {
+        var csv = await MedTrackAPI.request('/api/admin/export');
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'medtrack-operations-summary.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        MedTrackAPI.toast('Exported hospital summary CSV');
+      } catch (err) {
+        MedTrackAPI.toast(err.message, 'error');
+      }
+    }
+
+    async function loadAdminAnalytics() {
+      var data = await MedTrackAPI.request('/api/admin/analytics');
+      if (data.operationsKpis) {
+        var ok = data.operationsKpis;
+        document.getElementById('an-kpi-alos').textContent = ok.alos;
+        document.getElementById('an-kpi-readmit').textContent = ok.readmissionRate;
+        document.getElementById('an-kpi-tat').textContent = ok.labTurnaround;
+        document.getElementById('an-kpi-signoff').textContent = ok.signedOffRate + ' clinician sign-off';
+        document.getElementById('an-kpi-sat').textContent = ok.satisfactionAvg;
+        document.getElementById('an-paid-total').textContent = '$' + Number(ok.paidRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('an-pending-total').textContent = '$' + Number(ok.pendingReceivables || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      document.getElementById('analytics-dept-tbody').innerHTML = data.deptStats.map(function (d) {
+        return '<tr class="hover:bg-surface"><td class="px-4 py-3 font-medium">' + MedTrackAPI.escapeHtml(d.department) + '</td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(d.head || '—') + '</td>' +
+          '<td class="px-4 py-3 text-body-sm tabular-nums">' + MedTrackAPI.escapeHtml(d.beds || '—') + '</td>' +
+          '<td class="px-4 py-3 tabular-nums">' + Number(d.patients).toLocaleString('en-US') + '</td>' +
+          '<td class="px-4 py-3 text-body-sm tabular-nums">' + MedTrackAPI.escapeHtml(d.alos || '—') + '</td>' +
+          '<td class="px-4 py-3 tabular-nums font-medium">$' + Number(d.revenue).toLocaleString('en-US') + '</td>' +
+          '<td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-light-aqua text-primary-deep text-label-sm font-medium">' + MedTrackAPI.escapeHtml(d.utilization || "—") + '</span></td>' +
+          '<td class="px-4 py-3 text-body-sm tabular-nums text-text-muted">' + MedTrackAPI.escapeHtml(d.readmission || '—') + '</td></tr>';
+      }).join('');
+      if (data.kaggleStats) {
+        document.getElementById('kaggle-ingest-summary').textContent =
+          'Clinical Operations Registry · ' + Number(data.kaggleStats.serviceWeeksCount || 208).toLocaleString('en-US') +
+          ' service-week audits · 5,132 diagnostic lab panels · ' +
+          Number(data.kaggleStats.diseasesCount || 677).toLocaleString('en-US') + ' ICD-mapped conditions';
+      }
+      if (data.kaggleServices) {
+        document.getElementById('analytics-kaggle-services').innerHTML = data.kaggleServices.map(function (s) {
+          return '<tr class="hover:bg-surface"><td class="px-3 py-2 font-medium capitalize">' + MedTrackAPI.escapeHtml(s.service.replace('_', ' ')) + '</td>' +
+            '<td class="px-3 py-2 tabular-nums">' + Number(s.total_requests).toLocaleString('en-US') + '</td>' +
+            '<td class="px-3 py-2 tabular-nums">' + Number(s.total_admitted).toLocaleString('en-US') + '</td>' +
+            '<td class="px-3 py-2 tabular-nums text-primary-deep font-medium">' + s.avg_satisfaction + '%</td></tr>';
+        }).join('');
+      }
+      if (data.kaggleBenchmarks) {
+        document.getElementById('analytics-kaggle-labs').innerHTML = data.kaggleBenchmarks.map(function (b) {
+          return '<tr class="hover:bg-surface"><td class="px-3 py-2 font-medium">' + MedTrackAPI.escapeHtml(b.metric) + '</td>' +
+            '<td class="px-3 py-2 tabular-nums">' + b.mean_val + ' ' + MedTrackAPI.escapeHtml(b.unit) + '</td>' +
+            '<td class="px-3 py-2 tabular-nums text-text-muted">' + b.min_val + ' – ' + b.max_val + '</td></tr>';
+        }).join('');
+      }
+      if (data.payerMix) {
+        document.getElementById('analytics-payer-tbody').innerHTML = data.payerMix.map(function (pm) {
+          return '<tr class="hover:bg-surface"><td class="px-4 py-3 font-medium">' + MedTrackAPI.escapeHtml(pm.payer) + '</td>' +
+            '<td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-light-aqua text-primary-deep text-label-sm font-medium">' + MedTrackAPI.escapeHtml(pm.share) + '</span></td>' +
+            '<td class="px-4 py-3 tabular-nums">' + Number(pm.claims).toLocaleString('en-US') + '</td>' +
+            '<td class="px-4 py-3 tabular-nums font-medium">$' + Number(pm.revenue).toLocaleString('en-US') + '</td></tr>';
+        }).join('');
+      }
+    }
+
+    async function loadKaggleStatusAndSearch() {
+      var badge = document.getElementById('kaggle-status-badge');
+      try {
+        var st = await MedTrackAPI.request('/api/kaggle/status');
+        if (st.connected) {
+          badge.className = 'inline-flex items-center px-2.5 py-1 rounded bg-success-container text-on-success-container font-label text-label-md';
+          badge.textContent = 'Connected · ' + st.maskedToken;
+          searchAdminKaggle();
+        } else {
+          badge.className = 'inline-flex items-center px-2.5 py-1 rounded bg-warning-container text-on-warning-container font-label text-label-md';
+          badge.textContent = 'Token Saved (' + st.maskedToken + ') · ' + st.message;
+        }
+      } catch (err) {
+        badge.textContent = 'Kaggle Error: ' + err.message;
+      }
+    }
+
+    async function searchAdminKaggle() {
+      var q = document.getElementById('kaggle-search-input').value.trim() || 'hospital healthcare';
+      var grid = document.getElementById('kaggle-datasets-grid');
+      grid.innerHTML = '<p class="text-body-sm text-text-muted">Loading Kaggle datasets...</p>';
+      try {
+        var res = await MedTrackAPI.request('/api/kaggle/datasets?q=' + encodeURIComponent(q));
+        if (!res.datasets || res.datasets.length === 0) {
+          grid.innerHTML = '<p class="text-body-sm text-text-muted">No datasets found for "' + MedTrackAPI.escapeHtml(q) + '".</p>';
+          return;
+        }
+        grid.innerHTML = res.datasets.map(function (ds) {
+          return '<a href="' + MedTrackAPI.escapeHtml(ds.url) + '" target="_blank" rel="noopener" class="p-3.5 rounded-md border border-border hover:border-primary hover:bg-light-aqua/20 transition-colors flex flex-col gap-1">' +
+            '<div class="flex items-center justify-between gap-2"><span class="font-title text-title-md text-on-surface truncate">' + MedTrackAPI.escapeHtml(ds.title) + '</span><span class="text-label-sm text-primary-deep shrink-0">' + ds.downloadCount + ' dl</span></div>' +
+            '<p class="text-body-sm text-text-muted line-clamp-2">' + MedTrackAPI.escapeHtml(ds.subtitle || ds.ref) + '</p></a>';
+        }).join('');
+      } catch (err) {
+        grid.innerHTML = '<p class="text-body-sm text-error">' + MedTrackAPI.escapeHtml(err.message) + '</p>';
+      }
+    }
+
+    var adminReportsCache = [];
+    async function loadAdminReports() {
+      var data = await MedTrackAPI.request('/api/reports');
+      adminReportsCache = data.reports || [];
+      document.getElementById('admin-reports-tbody').innerHTML = adminReportsCache.map(function (r, idx) {
+        var cls = r.status === 'Normal' || r.status === 'Signed Off' ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container';
+        return '<tr class="hover:bg-surface"><td class="px-4 py-3 font-medium"><button type="button" onclick="openAdminReportModal(' + idx + ')" class="text-left hover:text-primary-deep hover:underline">' + MedTrackAPI.escapeHtml(r.title) + '</button></td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(r.patient_name) + ' (' + MedTrackAPI.escapeHtml(r.mrn) + ')</td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(r.doctor_name || 'Dr. Elena Vance') + '</td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted tabular-nums">' + MedTrackAPI.escapeHtml(r.report_date) + '</td>' +
+          '<td class="px-4 py-3 flex items-center gap-2"><span class="px-2 py-0.5 rounded text-label-sm ' + cls + '">' + MedTrackAPI.escapeHtml(r.status) + '</span>' +
+          '<button type="button" onclick="openAdminReportModal(' + idx + ')" class="px-2 py-0.5 rounded border border-border text-label-sm hover:bg-light-aqua">View Results</button></td></tr>';
+      }).join('');
+    }
+
+    function openAdminReportModal(idx) {
+      var r = adminReportsCache[idx];
+      if (!r) return;
+      var params = []; try { params = JSON.parse(r.parameters_json || '[]'); } catch {}
+      openAdminModal(r.title + ' · ' + r.patient_name,
+        MedTrackAPI.reportLink(r) + '<div class="text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(r.report_date) + ' · ' + MedTrackAPI.escapeHtml(r.doctor_name || 'Dr. Elena Vance') + ' · ' + MedTrackAPI.escapeHtml(r.status) + '</div>' +
+        '<div class="overflow-x-auto border border-border rounded-lg"><table class="w-full text-left border-collapse">' +
+          '<thead class="bg-surface border-b border-border"><tr><th class="px-3 py-2 text-label-sm">Parameter</th><th class="px-3 py-2 text-label-sm">Result</th><th class="px-3 py-2 text-label-sm">Reference</th><th class="px-3 py-2 text-label-sm">Status</th></tr></thead>' +
+          '<tbody class="divide-y divide-border">' + params.map(function (pa) {
+            return '<tr><td class="px-3 py-2 font-medium">' + MedTrackAPI.escapeHtml(pa.parameter) + '</td><td class="px-3 py-2 ' + (pa.abnormal ? 'text-error font-semibold' : '') + '">' + MedTrackAPI.escapeHtml(pa.result) + '</td><td class="px-3 py-2 text-text-muted">' + MedTrackAPI.escapeHtml(pa.reference || '—') + '</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded text-label-sm ' + (pa.abnormal ? 'bg-error-container text-on-error-container' : 'bg-success-container text-on-success-container') + '">' + MedTrackAPI.escapeHtml(pa.indicator || (pa.abnormal ? 'Abnormal' : 'Normal')) + '</span></td></tr>';
+          }).join('') + '</tbody></table></div>' +
+        '<div class="flex justify-end gap-2"><button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-lg border border-border text-label-md hover:bg-light-aqua">Print / PDF</button><button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-lg bg-primary-deep text-on-primary-deep text-label-md">Close</button></div>',
+        true
+      );
+    }
+
+    async function loadAdminPatients() {
+      var data = await MedTrackAPI.request('/api/patients');
+      document.getElementById('admin-patients-tbody').innerHTML = data.patients.map(function (p) {
+        return '<tr class="hover:bg-surface"><td class="px-4 py-3 font-mono text-body-sm text-primary-deep">' + MedTrackAPI.escapeHtml(p.mrn) + '</td>' +
+          '<td class="px-4 py-3 font-medium"><button type="button" onclick="openAdminPatientDetails(' + p.id + ')" class="text-left hover:text-primary-deep hover:underline">' + MedTrackAPI.escapeHtml(p.full_name) + '</button></td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted">' + p.age + ' yrs · ' + MedTrackAPI.escapeHtml(p.gender) + '</td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(p.ward_bed) + '</td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(p.attending_name || 'Dr. Elena Vance') + '</td>' +
+          '<td class="px-4 py-3 flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-light-aqua text-primary-deep text-label-sm">' + MedTrackAPI.escapeHtml(p.status) + '</span>' +
+          '<button type="button" onclick="openAdminPatientDetails(' + p.id + ')" class="px-2 py-0.5 rounded border border-border text-label-sm hover:bg-light-aqua">View</button></td></tr>';
+      }).join('');
+    }
+
+    var activeAdminPatientData = null;
+    async function openAdminPatientDetails(id) {
+      var d = await MedTrackAPI.request('/api/patients/' + id);
+      activeAdminPatientData = d;
+      var p = d.patient;
+      openAdminModal('Patient Full Record · ' + p.full_name + ' (' + p.mrn + ')',
+        '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-body-sm">' +
+          '<div class="p-3.5 rounded-xl bg-surface border border-border"><span class="text-label-sm text-text-muted uppercase block mb-1">Demographics</span><strong>' + p.age + ' yrs · ' + MedTrackAPI.escapeHtml(p.gender) + '</strong><br>Blood: ' + MedTrackAPI.escapeHtml(p.blood_group || 'O+') + '</div>' +
+          '<div class="p-3.5 rounded-xl bg-surface border border-border"><span class="text-label-sm text-text-muted uppercase block mb-1">Admission &amp; Doctor</span><strong>' + MedTrackAPI.escapeHtml(p.ward_bed || 'Outpatient') + '</strong><br>' + MedTrackAPI.escapeHtml(p.attending_name || 'Dr. Elena Vance') + ' · ' + MedTrackAPI.escapeHtml(p.status) + '</div>' +
+          '<div class="p-3.5 rounded-xl bg-surface border border-border"><span class="text-label-sm text-text-muted uppercase block mb-1">Contact &amp; Emergency</span>Phone: ' + MedTrackAPI.escapeHtml(p.phone || '—') + '<br>Email: ' + MedTrackAPI.escapeHtml(p.email || '—') + '<br>Emergency: ' + MedTrackAPI.escapeHtml(p.emergency_contact || '—') + '</div>' +
+          '<div class="p-3.5 rounded-xl bg-error-container/30 border border-error/30"><span class="text-label-sm text-error uppercase block mb-1">Allergies</span><strong class="text-error">' + MedTrackAPI.escapeHtml(p.allergies || 'None known') + '</strong><br>Admitted: ' + MedTrackAPI.escapeHtml(p.admitted_at || '—') + '</div>' +
+        '</div>' +
+        '<div class="text-body-sm flex flex-col gap-1.5"><strong class="font-title">Consultations &amp; Diagnoses (' + d.consultations.length + ')</strong>' +
+          (d.consultations.length === 0 ? '<span class="text-text-muted">None</span>' : d.consultations.map(function (c) {
+            return '<div class="p-3 rounded-lg border border-border bg-surface"><strong>' + MedTrackAPI.escapeHtml(c.final_diagnosis_name || 'Pending Evaluation') + (c.final_diagnosis_code ? ' (' + MedTrackAPI.escapeHtml(c.final_diagnosis_code) + ')' : '') + '</strong> · Symptoms: ' + MedTrackAPI.escapeHtml(c.complaints || '—') + '</div>';
+          }).join('')) +
+        '</div>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-sm">' +
+          '<div class="p-3 rounded-lg border border-border bg-surface"><strong class="block mb-1">Lab Reports (' + d.reports.length + ')</strong>' + (d.reports.length === 0 ? 'None' : d.reports.map(function (r) { return '<div>• ' + MedTrackAPI.escapeHtml(r.title + ' (' + r.report_date + ') [' + r.status + ']') + '</div>'; }).join('')) + '</div>' +
+          '<div class="p-3 rounded-lg border border-border bg-surface"><strong class="block mb-1">Prescriptions (' + d.prescriptions.length + ') &amp; Invoices (' + (d.invoices || []).length + ')</strong>' +
+            (d.prescriptions.map(function (rx) { return '<div>• ' + MedTrackAPI.escapeHtml(rx.rx_code + ' — ' + rx.diagnosis) + '</div>'; }).join('') || '<div>No prescriptions</div>') +
+            ((d.invoices || []).map(function (inv) { return '<div class="text-text-muted">• ' + MedTrackAPI.escapeHtml(inv.invoice_code + ' $' + Number(inv.amount).toFixed(2) + ' [' + inv.status + ']') + '</div>'; }).join('')) +
+          '</div>' +
+        '</div>' +
+        '<div class="flex justify-end gap-2 pt-2 border-t border-border"><button type="button" onclick="downloadAdminPatientChart()" class="px-4 py-2 rounded-lg bg-primary-deep text-on-primary-deep text-label-md font-medium">Download Full Chart</button><button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-lg border border-border text-label-md">Close</button></div>',
+        'xl'
+      );
+    }
+
+    function downloadAdminPatientChart() {
+      if (!activeAdminPatientData) return;
+      var d = activeAdminPatientData;
+      var p = d.patient;
+      var txt = 'MedTrack PATIENT RECORD\nPatient: ' + p.full_name + ' (' + p.mrn + ')\nAge/Gender: ' + p.age + ' / ' + p.gender + ' | Blood: ' + (p.blood_group || 'O+') +
+        '\nAllergies: ' + (p.allergies || 'None') + '\nWard: ' + (p.ward_bed || 'Outpatient') + '\nConsultations: ' + d.consultations.length + ' | Reports: ' + d.reports.length + ' | Rx: ' + d.prescriptions.length;
+      var blob = new Blob([txt], { type: 'text/plain;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = p.full_name.replace(/\s+/g, '_') + '_' + p.mrn.replace('#', '') + '_Record.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+      MedTrackAPI.toast('Downloaded patient record');
+    }
+
+    var adminDoctorsCache = [];
+
+    async function loadAdminDoctors() {
+      var data = await MedTrackAPI.request('/api/doctors');
+      adminDoctorsCache = data.doctors || [];
+      document.getElementById('admin-doctors-grid').innerHTML = adminDoctorsCache.map(function (d, idx) {
+        var onShift = Boolean(d.active_shift);
+        return '<article class="bg-surface-card border border-border rounded-xl p-5 shadow-sm flex flex-col justify-between gap-4 hover:border-primary/40 transition-colors">' +
+          '<div class="flex flex-col gap-3">' +
+            '<div class="flex items-start justify-between gap-3">' +
+              '<div class="flex items-center gap-3">' +
+                '<div class="w-11 h-11 rounded-full bg-light-aqua border border-primary flex items-center justify-center text-primary-deep font-semibold text-title-md shrink-0">' + MedTrackAPI.escapeHtml(d.initials) + '</div>' +
+                '<div class="min-w-0">' +
+                  '<p class="font-title text-title-md text-on-surface truncate">' + MedTrackAPI.escapeHtml(d.full_name) + '</p>' +
+                  '<p class="text-body-sm font-medium text-primary-deep truncate">' + MedTrackAPI.escapeHtml(d.subtitle) + ' · ' + MedTrackAPI.escapeHtml(d.department || 'Clinical Medicine') + '</p>' +
+                  '<p class="text-label-sm text-text-muted truncate">' + MedTrackAPI.escapeHtml(d.qualifications || 'MD · Attending Physician') + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<span class="px-2.5 py-0.5 rounded-full text-label-sm font-medium shrink-0 ' + (onShift ? 'bg-success-container text-on-success-container' : 'bg-surface-muted text-text-muted') + '">' + (onShift ? 'Active Shift' : 'Off Duty') + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-2.5 p-3 rounded-lg bg-surface border border-border/70 text-body-sm">' +
+              '<div><span class="text-label-sm text-text-muted block">Medical License</span><span class="font-mono font-medium text-on-surface">' + MedTrackAPI.escapeHtml(d.license_no) + '</span></div>' +
+              '<div><span class="text-label-sm text-text-muted block">Experience &amp; Rating</span><span class="font-medium text-on-surface">' + MedTrackAPI.escapeHtml(d.experience || '10 Years') + ' · ★ ' + MedTrackAPI.escapeHtml(d.rating || '4.8 / 5.0') + '</span></div>' +
+              '<div><span class="text-label-sm text-text-muted block">OPD / Unit Suite</span><span class="font-medium text-on-surface truncate block">' + MedTrackAPI.escapeHtml(d.opd_room || 'Wing A') + '</span></div>' +
+              '<div><span class="text-label-sm text-text-muted block">Duty Hours</span><span class="font-medium text-on-surface truncate block">' + MedTrackAPI.escapeHtml(d.shift_hours || '08:00 AM – 04:00 PM') + '</span></div>' +
+              '<div class="col-span-2"><span class="text-label-sm text-text-muted block">Contact</span><span class="text-on-surface truncate block">' + MedTrackAPI.escapeHtml(d.phone || '—') + ' · ' + MedTrackAPI.escapeHtml(d.email || '') + '</span></div>' +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-2 text-center">' +
+              '<div class="p-2 rounded-lg bg-light-aqua/30 border border-primary/15"><p class="font-title text-title-md text-primary-deep tabular-nums">' + (d.assigned_patients ?? 0) + '</p><span class="text-[11px] text-text-muted">Patients</span></div>' +
+              '<div class="p-2 rounded-lg bg-light-aqua/30 border border-primary/15"><p class="font-title text-title-md text-primary-deep tabular-nums">' + (d.appointments_count ?? 0) + '</p><span class="text-[11px] text-text-muted">Appts</span></div>' +
+              '<div class="p-2 rounded-lg bg-light-aqua/30 border border-primary/15"><p class="font-title text-title-md text-primary-deep tabular-nums">' + (d.prescriptions_count ?? 0) + '</p><span class="text-[11px] text-text-muted">Rx Issued</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex items-center justify-between pt-2.5 border-t border-border text-body-sm">' +
+            '<button type="button" onclick="openDoctorProfileModal(' + idx + ')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-light-aqua text-primary-deep hover:bg-primary hover:text-on-primary text-label-sm font-semibold transition-colors">View Full Profile</button>' +
+            '<button type="button" onclick="toggleDoctorShift(' + d.id + ')" class="text-primary-deep font-medium hover:underline">Toggle Shift</button>' +
+          '</div></article>';
+      }).join('');
+    }
+
+    function openDoctorProfileModal(idx) {
+      var d = adminDoctorsCache[idx];
+      if (!d) return;
+      var onShift = Boolean(d.active_shift);
+      var html =
+        '<div class="flex flex-col gap-5">' +
+          '<div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-light-aqua/35 border border-primary/20">' +
+            '<div class="flex items-center gap-3.5">' +
+              '<div class="w-14 h-14 rounded-full bg-primary-deep text-white flex items-center justify-center font-headline text-title-lg">' + MedTrackAPI.escapeHtml(d.initials) + '</div>' +
+              '<div>' +
+                '<h4 class="font-headline text-headline-sm text-on-surface">' + MedTrackAPI.escapeHtml(d.full_name) + '</h4>' +
+                '<p class="text-body-sm font-medium text-primary-deep">' + MedTrackAPI.escapeHtml(d.subtitle) + ' · ' + MedTrackAPI.escapeHtml(d.department || 'Clinical Medicine') + '</p>' +
+                '<p class="text-label-sm text-text-muted">' + MedTrackAPI.escapeHtml(d.qualifications || '') + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<span class="px-3 py-1 rounded-full text-label-md font-semibold ' + (onShift ? 'bg-success-container text-on-success-container' : 'bg-surface-muted text-text-muted') + '">' + (onShift ? 'Active Shift' : 'Off Duty') + '</span>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-body-sm">' +
+            '<div class="p-4 rounded-xl bg-surface border border-border flex flex-col gap-2">' +
+              '<h5 class="font-title text-title-md text-on-surface border-b border-border pb-1.5">Credentials &amp; Licensing</h5>' +
+              '<p><strong>Medical License:</strong> <span class="font-mono">' + MedTrackAPI.escapeHtml(d.license_no) + '</span></p>' +
+              '<p><strong>Board Certification:</strong> ' + MedTrackAPI.escapeHtml(d.board_certification || 'Board Certified') + '</p>' +
+              '<p><strong>Clinical Experience:</strong> ' + MedTrackAPI.escapeHtml(d.experience || '10 Years') + '</p>' +
+              '<p><strong>Languages Spoken:</strong> ' + MedTrackAPI.escapeHtml(d.languages || 'English') + '</p>' +
+              '<p><strong>Patient Rating:</strong> ★ ' + MedTrackAPI.escapeHtml(d.rating || '4.8 / 5.0') + '</p>' +
+            '</div>' +
+            '<div class="p-4 rounded-xl bg-surface border border-border flex flex-col gap-2">' +
+              '<h5 class="font-title text-title-md text-on-surface border-b border-border pb-1.5">Schedule, Location &amp; Contact</h5>' +
+              '<p><strong>Assigned Wing / Suite:</strong> ' + MedTrackAPI.escapeHtml(d.opd_room || 'Wing A') + '</p>' +
+              '<p><strong>Duty Shift Hours:</strong> ' + MedTrackAPI.escapeHtml(d.shift_hours || '08:00 AM – 04:00 PM') + '</p>' +
+              '<p><strong>On-Call Schedule:</strong> ' + MedTrackAPI.escapeHtml(d.on_call || 'Rotating') + '</p>' +
+              '<p><strong>OPD Consultation Fee:</strong> ' + MedTrackAPI.escapeHtml(d.consultation_fee || '$150') + '</p>' +
+              '<p><strong>Direct Phone:</strong> ' + MedTrackAPI.escapeHtml(d.phone || '—') + '</p>' +
+              '<p><strong>Hospital Email:</strong> ' + MedTrackAPI.escapeHtml(d.email || '') + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">' +
+            '<div class="p-3 rounded-xl bg-surface border border-border text-center"><p class="font-headline text-headline-md text-primary-deep tabular-nums">' + (d.assigned_patients ?? 0) + '</p><span class="text-label-sm text-text-muted">Assigned Patients</span></div>' +
+            '<div class="p-3 rounded-xl bg-surface border border-border text-center"><p class="font-headline text-headline-md text-primary-deep tabular-nums">' + (d.appointments_count ?? 0) + '</p><span class="text-label-sm text-text-muted">Appointments</span></div>' +
+            '<div class="p-3 rounded-xl bg-surface border border-border text-center"><p class="font-headline text-headline-md text-primary-deep tabular-nums">' + (d.consultations_count ?? 0) + '</p><span class="text-label-sm text-text-muted">Consultations</span></div>' +
+            '<div class="p-3 rounded-xl bg-surface border border-border text-center"><p class="font-headline text-headline-md text-primary-deep tabular-nums">' + (d.prescriptions_count ?? 0) + '</p><span class="text-label-sm text-text-muted">E-Prescriptions</span></div>' +
+          '</div>' +
+          '<div class="flex items-center justify-end gap-2 pt-2 border-t border-border">' +
+            '<button type="button" onclick="toggleDoctorShift(' + d.id + '); closeAdminModal();" class="px-4 py-2 rounded-lg bg-light-aqua text-primary-deep font-medium text-label-md">Toggle Shift Status</button>' +
+            '<button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-lg border border-border text-label-md">Close</button>' +
+          '</div>' +
+        '</div>';
+      openAdminModal('Physician Profile — ' + d.full_name, html, true);
+    }
+
+    async function toggleDoctorShift(id) {
+      await MedTrackAPI.request('/api/doctors/' + id + '/shift', { method: 'PATCH' });
+      MedTrackAPI.toast('Doctor shift status updated');
+      loadAdminDoctors();
+    }
+
+    async function loadAdminAppointments() {
+      var data = await MedTrackAPI.request('/api/appointments');
+      document.getElementById('admin-appts-tbody').innerHTML = data.appointments.map(function (a) {
+        return '<tr class="hover:bg-surface"><td class="px-4 py-3 font-medium">' + MedTrackAPI.escapeHtml(a.patient_name) + ' <span class="text-text-muted text-body-sm">' + MedTrackAPI.escapeHtml(a.mrn) + '</span></td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(a.doctor_name) + '</td>' +
+          '<td class="px-4 py-3 text-body-sm tabular-nums">' + MedTrackAPI.escapeHtml(a.scheduled_date) + ' · ' + MedTrackAPI.escapeHtml(a.scheduled_time) + '</td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(a.type) + ' — ' + MedTrackAPI.escapeHtml(a.reason) + '</td>' +
+          '<td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-light-aqua text-primary-deep text-label-sm">' + MedTrackAPI.escapeHtml(a.status) + '</span></td>' +
+          '<td class="px-4 py-3">' + (a.status === 'Scheduled' ? '<button type="button" onclick="updateApptStatus(' + a.id + ', \'Completed\')" class="text-label-md text-primary-deep hover:underline">Complete</button>' : '—') + '</td></tr>';
+      }).join('');
+    }
+
+    async function updateApptStatus(id, status) {
+      await MedTrackAPI.request('/api/appointments/' + id, { method: 'PATCH', body: JSON.stringify({ status: status }) });
+      MedTrackAPI.toast('Appointment updated');
+      loadAdminAppointments();
+    }
+
+    var adminInvoicesCache = [];
+    async function loadAdminBilling() {
+      var data = await MedTrackAPI.request('/api/billing');
+      adminInvoicesCache = data.invoices || [];
+      document.getElementById('admin-billing-tbody').innerHTML = adminInvoicesCache.map(function (inv, idx) {
+        var paid = inv.status === 'Paid';
+        return '<tr class="hover:bg-surface"><td class="px-4 py-3 font-mono text-body-sm">' + MedTrackAPI.escapeHtml(inv.invoice_code) + '</td>' +
+          '<td class="px-4 py-3 font-medium">' + MedTrackAPI.escapeHtml(inv.patient_name) + '<div class="text-[11px] text-text-muted">' + MedTrackAPI.escapeHtml(inv.doctor_name || 'Dr. Elena Vance') + '</div></td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(inv.description) + '</td>' +
+          '<td class="px-4 py-3 font-medium tabular-nums">$' + Number(inv.amount).toFixed(2) + '</td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted tabular-nums">' + MedTrackAPI.escapeHtml(inv.due_date) + '</td>' +
+          '<td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-label-sm ' + (paid ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container') + '">' + MedTrackAPI.escapeHtml(inv.status) + '</span></td>' +
+          '<td class="px-4 py-3 flex items-center gap-2"><button type="button" onclick="openViewInvoiceModal(' + idx + ')" class="px-2 py-1 rounded border border-border text-label-md hover:bg-light-aqua">View</button>' +
+          (!paid ? '<button type="button" onclick="markInvoicePaid(' + inv.id + ')" class="px-2.5 py-1 rounded bg-primary text-on-primary text-label-md">Mark Paid</button>' : '<span class="text-body-sm text-text-muted">Paid ' + MedTrackAPI.escapeHtml(inv.paid_at) + '</span>') + '</td></tr>';
+      }).join('');
+    }
+
+    async function markInvoicePaid(id) {
+      await MedTrackAPI.request('/api/billing/' + id + '/pay', { method: 'POST' });
+      MedTrackAPI.toast('Invoice settled and revenue updated');
+      loadAdminBilling();
+    }
+
+    async function loadAdminSettings() {
+      var data = await MedTrackAPI.request('/api/settings');
+      document.getElementById('set-full-name').value = data.user.full_name || '';
+      document.getElementById('set-phone').value = data.user.phone || '';
+      document.getElementById('set-hospital-name').value = data.hospital.hospitalName || '';
+      document.getElementById('set-icu-threshold').value = data.hospital.icuAlertThreshold || '85';
+      document.getElementById('set-ai-enabled').checked = data.hospital.aiDiagnosticsEnabled !== 'false';
+    }
+
+    async function saveAdminSettings(e) {
+      e.preventDefault();
+      await MedTrackAPI.request('/api/settings', {
+        method: 'PATCH',
+        body: JSON.stringify({
+          full_name: document.getElementById('set-full-name').value,
+          phone: document.getElementById('set-phone').value,
+          hospital: {
+            hospitalName: document.getElementById('set-hospital-name').value,
+            icuAlertThreshold: document.getElementById('set-icu-threshold').value,
+            aiDiagnosticsEnabled: String(document.getElementById('set-ai-enabled').checked)
+          }
+        })
+      });
+      MedTrackAPI.toast('Hospital settings saved');
+    }
+
+    function openAdminModal(title, html, wide) {
+      var card = document.getElementById('admin-modal-card');
+      if (card) {
+        card.classList.remove('max-w-md', 'max-w-2xl', 'max-w-5xl');
+        card.classList.add(wide === 'xl' ? 'max-w-5xl' : (wide ? 'max-w-2xl' : 'max-w-md'));
+      }
+      document.getElementById('admin-modal-title').textContent = title;
+      document.getElementById('admin-modal-body').innerHTML = html;
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function openAddPatientModal() {
+      openAdminModal('Register New Patient',
+        '<input id="mp-name" placeholder="Full Name" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">' +
+        '<div class="grid grid-cols-2 gap-2"><input id="mp-age" type="number" placeholder="Age" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md"><select id="mp-gender" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md"><option>Female</option><option>Male</option></select></div>' +
+        '<input id="mp-ward" placeholder="Ward / Bed (e.g. General Ward · G-25)" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">' +
+        '<button type="button" onclick="submitNewPatient()" class="mt-2 px-4 py-2 rounded-md bg-primary-deep text-on-primary-deep text-label-lg">Register Patient</button>'
+      );
+    }
+    async function submitNewPatient() {
+      if (!document.getElementById('mp-age').value) return MedTrackAPI.toast('Enter patient age.','error');
+      await MedTrackAPI.request('/api/patients', {
+        method: 'POST',
+        body: JSON.stringify({
+          full_name: document.getElementById('mp-name').value,
+          age: Number(document.getElementById('mp-age').value),
+          gender: document.getElementById('mp-gender').value,
+          ward_bed: document.getElementById('mp-ward').value || 'Outpatient'
+        })
+      });
+      closeAdminModal();
+      MedTrackAPI.toast('Patient registered');
+      loadAdminPatients();
+    }
+
+    function openAddDoctorModal() {
+      openAdminModal('Add Physician',
+        '<input id="md-name" placeholder="Dr. Full Name" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">' +
+        '<input id="md-password" type="password" autocomplete="new-password" placeholder="Initial password (12+ characters)" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">' +
+        '<input id="md-email" type="email" placeholder="Work Email" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">' +
+        '<input id="md-spec" placeholder="Specialty (e.g. Cardiology)" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">' +
+        '<input id="md-dept" placeholder="Department (e.g. Cardiology & Internal Med)" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">' +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<input id="md-license" placeholder="License # (e.g. MD-90412)" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">' +
+        '<input id="md-phone" placeholder="Phone (+1 555 ...)" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">' +
+        '</div>' +
+        '<button type="button" onclick="submitNewDoctor()" class="mt-2 px-4 py-2 rounded-md bg-primary-deep text-on-primary-deep text-label-lg">Add Physician</button>'
+      );
+    }
+    async function submitNewDoctor() {
+      await MedTrackAPI.request('/api/doctors', {
+        method: 'POST',
+        body: JSON.stringify({
+          full_name: document.getElementById('md-name').value,
+          password: document.getElementById('md-password').value,
+          email: document.getElementById('md-email').value,
+          specialty: document.getElementById('md-spec').value,
+          department: document.getElementById('md-dept').value,
+          license_no: document.getElementById('md-license').value,
+          phone: document.getElementById('md-phone').value
+        })
+      });
+      closeAdminModal();
+      MedTrackAPI.toast('Physician added to roster');
+      loadAdminDoctors();
+    }
+
+    async function openAddApptModal() {
+      var pData = await MedTrackAPI.request('/api/patients');
+      var dData = await MedTrackAPI.request('/api/doctors');
+      openAdminModal('Schedule Appointment',
+        '<select id="ma-patient" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">' + pData.patients.map(function (p) { return '<option value="' + p.id + '">' + MedTrackAPI.escapeHtml(p.full_name) + ' (' + p.mrn + ')</option>'; }).join('') + '</select>' +
+        '<select id="ma-doctor" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">' + dData.doctors.map(function (d) { return '<option value="' + d.id + '">' + MedTrackAPI.escapeHtml(d.full_name) + '</option>'; }).join('') + '</select>' +
+        '<div class="grid grid-cols-2 gap-2"><input id="ma-date" type="date" value="' + new Date(Date.now()+86400000).toISOString().slice(0,10) + '" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md"><input id="ma-time" title="UTC" aria-label="Time in UTC" type="time" value="10:00" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md"></div>' +
+        '<input id="ma-reason" placeholder="Reason for visit" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">' +
+        '<button type="button" onclick="submitNewAppt()" class="mt-2 px-4 py-2 rounded-md bg-primary-deep text-on-primary-deep text-label-lg">Schedule</button>'
+      );
+    }
+    async function submitNewAppt() {
+      await MedTrackAPI.request('/api/appointments', {
+        method: 'POST',
+        body: JSON.stringify({
+          patient_id: Number(document.getElementById('ma-patient').value),
+          doctor_id: Number(document.getElementById('ma-doctor').value),
+          scheduled_date: document.getElementById('ma-date').value,
+          scheduled_time: document.getElementById('ma-time').value,
+          reason: document.getElementById('ma-reason').value
+        })
+      });
+      closeAdminModal();
+      MedTrackAPI.toast('Appointment scheduled');
+      loadAdminAppointments();
+    }
+
+    var invoiceLineItemsDraft = [];
+    async function openCreateInvoiceModal() {
+      var [pData, dData] = await Promise.all([
+        MedTrackAPI.request('/api/patients'),
+        MedTrackAPI.request('/api/doctors')
+      ]);
+      invoiceLineItemsDraft = [
+        { category: 'Consultation', item: 'Specialist OPD Consultation', qty: 1, unit_price: 85 }
+      ];
+      var presets = [
+        { cat: 'Lab Test', item: 'CBC & CRP Blood Panel', price: 60 },
+        { cat: 'Radiology', item: 'Chest X-Ray (PA View)', price: 110 },
+        { cat: 'Cardiology', item: '12-Lead ECG', price: 75 },
+        { cat: 'Lab Test', item: 'Troponin-I Stat', price: 95 },
+        { cat: 'Room / Bed', item: 'ICU Bed Charge (Per Day)', price: 650 },
+        { cat: 'Pharmacy', item: 'Prescribed Medications', price: 45 }
+      ];
+      openAdminModal('Create Hospital Invoice',
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+          '<div class="flex flex-col gap-1"><label class="text-label-md font-medium">Patient</label><select id="mi-patient" class="rounded-md border border-border bg-surface px-3 py-2 text-body-sm">' + pData.patients.map(function (p) { return '<option value="' + p.id + '">' + MedTrackAPI.escapeHtml(p.full_name) + ' (' + p.mrn + ')</option>'; }).join('') + '</select></div>' +
+          '<div class="flex flex-col gap-1"><label class="text-label-md font-medium">Attending Doctor</label><select id="mi-doctor" class="rounded-md border border-border bg-surface px-3 py-2 text-body-sm">' + dData.doctors.map(function (d) { return '<option value="' + MedTrackAPI.escapeHtml(d.full_name) + '">' + MedTrackAPI.escapeHtml(d.full_name) + ' · ' + MedTrackAPI.escapeHtml(d.subtitle) + '</option>'; }).join('') + '</select></div>' +
+          '<div class="flex flex-col gap-1"><label class="text-label-md font-medium">Department</label><select id="mi-dept" class="rounded-md border border-border bg-surface px-3 py-2 text-body-sm"><option>Internal Medicine</option><option>Cardiology</option><option>Intensive Care Unit (ICU)</option><option>Emergency &amp; Trauma</option><option>Diagnostics &amp; Lab</option></select></div>' +
+          '<div class="grid grid-cols-2 gap-2"><div class="flex flex-col gap-1"><label class="text-label-md font-medium">Insurance / Payer</label><select id="mi-ins" class="rounded-md border border-border bg-surface px-2 py-2 text-body-sm"><option>Self-Pay</option><option>BlueCross</option><option>Aetna Health</option><option>Medicare</option></select></div>' +
+          '<div class="flex flex-col gap-1"><label class="text-label-md font-medium">Due Date</label><input id="mi-due" type="date" value="' + new Date(Date.now()+14*86400000).toISOString().slice(0,10) + '" class="rounded-md border border-border bg-surface px-2 py-2 text-body-sm"></div></div>' +
+        '</div>' +
+        '<div class="flex flex-col gap-1.5 pt-1"><span class="text-label-md font-medium text-text-muted">Quick-Add Tests &amp; Services</span>' +
+          '<div class="flex flex-wrap gap-1.5">' + presets.map(function (pr) {
+            return '<button type="button" onclick="addInvoiceLineItem(\'' + pr.cat + '\', \'' + pr.item + '\', ' + pr.price + ')" class="px-2 py-1 rounded bg-light-aqua text-primary-deep text-label-sm hover:bg-primary hover:text-on-primary">+ ' + pr.item + ' ($' + pr.price + ')</button>';
+          }).join('') + '</div>' +
+        '</div>' +
+        '<div class="border border-border rounded-lg overflow-hidden"><div class="bg-surface px-3 py-2 border-b border-border flex justify-between items-center"><span class="text-label-md font-semibold">Itemized Charges</span><button type="button" onclick="addInvoiceLineItem(\'Lab Test\', \'\', 50)" class="text-label-sm text-primary-deep hover:underline">+ Custom Item</button></div>' +
+          '<div id="mi-items-list" class="p-2 flex flex-col gap-2 max-h-48 overflow-y-auto"></div>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">' +
+          '<div class="flex flex-col gap-1"><label class="text-label-md font-medium">Billing Notes</label><input id="mi-notes" placeholder="e.g. Pre-authorized lab panel" class="rounded-md border border-border bg-surface px-3 py-2 text-body-sm"></div>' +
+          '<div class="p-3 rounded-lg bg-surface border border-border text-body-sm flex flex-col gap-1">' +
+            '<div class="flex justify-between"><span>Subtotal:</span><span id="mi-subtotal" class="tabular-nums font-medium">$85.00</span></div>' +
+            '<div class="flex justify-between items-center"><span>Tax (5%):</span><span id="mi-tax" class="tabular-nums">$4.25</span></div>' +
+            '<div class="flex justify-between items-center"><span>Discount ($):</span><input id="mi-discount" type="number" value="0" min="0" oninput="recalcInvoiceTotals()" class="w-20 rounded border border-border px-2 py-0.5 text-right text-body-sm"></div>' +
+            '<div class="flex justify-between border-t border-border pt-1 font-title text-title-md text-primary-deep"><span>Total Payable:</span><span id="mi-total" class="tabular-nums">$89.25</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" onclick="submitNewInvoice()" class="mt-1 px-4 py-2.5 rounded-md bg-primary-deep text-on-primary-deep text-label-lg font-medium hover:bg-on-surface">Issue Itemized Hospital Invoice</button>',
+        true
+      );
+      renderInvoiceLineItems();
+    }
+
+    function addInvoiceLineItem(cat, item, price) {
+      invoiceLineItemsDraft.push({ category: cat, item: item, qty: 1, unit_price: price });
+      renderInvoiceLineItems();
+    }
+
+    function renderInvoiceLineItems() {
+      var el = document.getElementById('mi-items-list');
+      if (!el) return;
+      el.innerHTML = invoiceLineItemsDraft.map(function (li, idx) {
+        return '<div class="grid grid-cols-12 gap-1.5 items-center">' +
+          '<input value="' + MedTrackAPI.escapeHtml(li.category) + '" onchange="invoiceLineItemsDraft[' + idx + '].category=this.value" class="col-span-3 rounded border border-border px-2 py-1 text-body-sm" placeholder="Category">' +
+          '<input value="' + MedTrackAPI.escapeHtml(li.item) + '" onchange="invoiceLineItemsDraft[' + idx + '].item=this.value" class="col-span-4 rounded border border-border px-2 py-1 text-body-sm" placeholder="Test or service">' +
+          '<input type="number" min="1" value="' + li.qty + '" onchange="invoiceLineItemsDraft[' + idx + '].qty=Number(this.value||1);recalcInvoiceTotals()" class="col-span-2 rounded border border-border px-2 py-1 text-body-sm text-center">' +
+          '<input type="number" min="0" value="' + li.unit_price + '" onchange="invoiceLineItemsDraft[' + idx + '].unit_price=Number(this.value||0);recalcInvoiceTotals()" class="col-span-2 rounded border border-border px-2 py-1 text-body-sm text-right">' +
+          '<button type="button" onclick="invoiceLineItemsDraft.splice(' + idx + ',1);renderInvoiceLineItems()" class="col-span-1 text-error text-label-sm hover:underline">✕</button></div>';
+      }).join('');
+      recalcInvoiceTotals();
+    }
+
+    function recalcInvoiceTotals() {
+      var sub = invoiceLineItemsDraft.reduce(function (s, li) { return s + (Number(li.qty || 1) * Number(li.unit_price || 0)); }, 0);
+      var tax = sub * 0.05;
+      var disc = Number((document.getElementById('mi-discount') || {}).value || 0);
+      var tot = Math.max(0, sub + tax - disc);
+      if (document.getElementById('mi-subtotal')) document.getElementById('mi-subtotal').textContent = '$' + sub.toFixed(2);
+      if (document.getElementById('mi-tax')) document.getElementById('mi-tax').textContent = '$' + tax.toFixed(2);
+      if (document.getElementById('mi-total')) document.getElementById('mi-total').textContent = '$' + tot.toFixed(2);
+    }
+
+    async function submitNewInvoice() {
+      try {
+        await MedTrackAPI.request('/api/billing', {
+          method: 'POST',
+          body: JSON.stringify({
+            patient_id: Number(document.getElementById('mi-patient').value),
+            doctor_name: document.getElementById('mi-doctor').value,
+            department: document.getElementById('mi-dept').value,
+            insurance_provider: document.getElementById('mi-ins').value,
+            due_date: document.getElementById('mi-due').value,
+            discount_amount: Number(document.getElementById('mi-discount').value || 0),
+            notes: document.getElementById('mi-notes').value,
+            line_items: invoiceLineItemsDraft
+          })
+        });
+        closeAdminModal();
+        MedTrackAPI.toast('Itemized hospital invoice issued');
+        loadAdminBilling();
+      } catch (err) {
+        MedTrackAPI.toast(err.message, 'error');
+      }
+    }
+
+    function openViewInvoiceModal(idx) {
+      var inv = adminInvoicesCache[idx];
+      if (!inv) return;
+      var items = [];
+      try { items = JSON.parse(inv.line_items_json || '[]'); } catch {}
+      if (items.length === 0) {
+        items = [{ category: 'Hospital Service', item: inv.description, qty: 1, unit_price: inv.amount, total: inv.amount }];
+      }
+      var paid = inv.status === 'Paid';
+      openAdminModal('Hospital Invoice · ' + inv.invoice_code,
+        '<div class="border border-border rounded-lg p-4 bg-surface flex flex-col gap-3 text-body-sm">' +
+          '<div class="flex justify-between items-start border-b border-border pb-3">' +
+            '<div><p class="font-title text-title-md text-primary-deep">MedTrack GENERAL HOSPITAL</p><p class="text-text-muted">Official Itemized Billing Statement</p></div>' +
+            '<span class="px-2.5 py-0.5 rounded font-label text-label-sm ' + (paid ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container') + '">' + MedTrackAPI.escapeHtml(inv.status) + '</span>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-2">' +
+            '<div><span class="text-text-muted block text-label-sm">Patient</span><strong>' + MedTrackAPI.escapeHtml(inv.patient_name) + '</strong> (' + MedTrackAPI.escapeHtml(inv.mrn || '') + ')</div>' +
+            '<div><span class="text-text-muted block text-label-sm">Attending Physician</span><strong>' + MedTrackAPI.escapeHtml(inv.doctor_name || 'Dr. Elena Vance') + '</strong> · ' + MedTrackAPI.escapeHtml(inv.department || 'Internal Medicine') + '</div>' +
+            '<div><span class="text-text-muted block text-label-sm">Insurance / Payer</span>' + MedTrackAPI.escapeHtml(inv.insurance_provider || 'Self-Pay') + '</div>' +
+            '<div><span class="text-text-muted block text-label-sm">Due Date</span>' + MedTrackAPI.escapeHtml(inv.due_date) + '</div>' +
+          '</div>' +
+          '<table class="w-full text-left border-collapse border border-border bg-surface-card rounded"><thead class="bg-surface border-b border-border"><tr><th class="px-2.5 py-1.5 text-label-sm">Category</th><th class="px-2.5 py-1.5 text-label-sm">Service / Test</th><th class="px-2.5 py-1.5 text-label-sm text-center">Qty</th><th class="px-2.5 py-1.5 text-label-sm text-right">Amount</th></tr></thead><tbody class="divide-y divide-border">' +
+            items.map(function (it) {
+              return '<tr><td class="px-2.5 py-1.5 text-text-muted">' + MedTrackAPI.escapeHtml(it.category || 'Service') + '</td><td class="px-2.5 py-1.5 font-medium">' + MedTrackAPI.escapeHtml(it.item) + '</td><td class="px-2.5 py-1.5 text-center">' + (it.qty || 1) + '</td><td class="px-2.5 py-1.5 text-right tabular-nums">$' + Number(it.total || it.unit_price || 0).toFixed(2) + '</td></tr>';
+            }).join('') +
+          '</tbody></table>' +
+          '<div class="flex flex-col items-end gap-0.5 pt-2 border-t border-border">' +
+            (inv.subtotal ? '<span>Subtotal: $' + Number(inv.subtotal).toFixed(2) + ' · Tax: $' + Number(inv.tax_amount || 0).toFixed(2) + (inv.discount_amount ? ' · Discount: -$' + Number(inv.discount_amount).toFixed(2) : '') + '</span>' : '') +
+            '<span class="font-title text-title-lg text-primary-deep">Total: $' + Number(inv.amount).toFixed(2) + '</span>' +
+          '</div>' +
+          (inv.notes ? '<p class="text-text-muted italic">Note: ' + MedTrackAPI.escapeHtml(inv.notes) + '</p>' : '') +
+        '</div>' +
+        '<div class="flex justify-end gap-2"><button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-md border border-border text-label-md hover:bg-light-aqua">Print / Save PDF</button><button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-md bg-primary-deep text-on-primary-deep text-label-md">Close</button></div>',
+        true
+      );
+    }
+
+  </script>
+</body></html>
+

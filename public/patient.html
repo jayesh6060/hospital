@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedTrack — Patient Dashboard</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/utilities.css">
+  <link rel="stylesheet" href="/css/medtrack.css">
+  <link rel="icon" href="/images/mark.svg">
+  <script defer src="/js/interface.js"></script>
+</head>
+
+<body class="text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Left Executive Dark-Slate Sidebar -->
+    <aside id="sidebar"
+      class="med-sidebar hidden lg:flex flex-col w-60 shrink-0 min-h-screen transition-all duration-state-change">
+      <div class="h-16 px-5 flex items-center justify-between sidebar-brand-border">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-md bg-light-aqua border border-primary flex items-center justify-center text-primary-deep shrink-0">
+            <span class="material-symbols-outlined text-[18px]">local_hospital</span>
+          </div>
+          <div class="sidebar-label flex flex-col">
+            <span class="font-title text-title-md text-on-surface tracking-tight leading-none">MedTrack</span>
+            <span class="text-[10px] text-primary-deep font-semibold tracking-wider uppercase mt-0.5">Patient Portal</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleSidebar()" aria-label="Collapse sidebar" class="p-1.5 rounded text-text-muted hover:bg-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]">menu_open</span>
+        </button>
+      </div>
+
+      <nav aria-label="Patient Navigation" class="flex-1 px-3 py-4 flex flex-col gap-6 overflow-y-auto">
+        <div class="flex flex-col gap-1">
+          <span class="sidebar-label nav-section-label font-label text-label-sm uppercase px-3 mb-1">Personal
+            Portal</span>
+          <a href="#dashboard" data-nav="dashboard" onclick="switchPatientTab('dashboard', event)"
+            class="nav-link nav-item nav-item-active flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0">dashboard</span>
+            <span class="sidebar-label font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#profile" data-nav="profile" onclick="switchPatientTab('profile', event)"
+            class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0">person</span>
+            <span class="sidebar-label font-label text-label-lg">My Profile</span>
+          </a>
+          <a href="#appointments" data-nav="appointments" onclick="switchPatientTab('appointments', event)"
+            class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0">calendar_month</span>
+            <span class="sidebar-label font-label text-label-lg">Appointments</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="sidebar-label nav-section-label font-label text-label-sm uppercase px-3 mb-1">Health
+            Records</span>
+          <a href="#reports" data-nav="reports" onclick="switchPatientTab('reports', event)"
+            class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0">lab_profile</span>
+            <span class="sidebar-label font-label text-label-lg">Medical Reports</span>
+          </a>
+          <a href="#prescriptions" data-nav="prescriptions" onclick="switchPatientTab('prescriptions', event)"
+            class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0">prescriptions</span>
+            <span class="sidebar-label font-label text-label-lg">Prescriptions</span>
+          </a>
+          <a href="#ai-assistant" data-nav="ai-assistant" onclick="switchPatientTab('ai-assistant', event)"
+            class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0">chat_bubble</span>
+            <span class="sidebar-label font-label text-label-lg">AI Report Assistant</span>
+          </a>
+          <a href="#history" data-nav="history" onclick="switchPatientTab('history', event)"
+            class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0">history</span>
+            <span class="sidebar-label font-label text-label-lg">Medical History</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="sidebar-label nav-section-label font-label text-label-sm uppercase px-3 mb-1">Account</span>
+          <a href="#billing" data-nav="billing" onclick="switchPatientTab('billing', event)"
+            class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0">receipt_long</span>
+            <span class="sidebar-label font-label text-label-lg">Billing</span>
+          </a>
+          <a href="#settings" data-nav="settings" onclick="switchPatientTab('settings', event)"
+            class="nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md">
+            <span class="material-symbols-outlined text-[19px] shrink-0">settings</span>
+            <span class="sidebar-label font-label text-label-lg">Settings</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header
+        class="med-topbar h-16 border-b border-border px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <button type="button" onclick="toggleMobileNav()" aria-label="Open menu"
+            class="lg:hidden p-2 rounded-md border border-border text-text-muted hover:bg-surface">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="relative w-full">
+            <span
+              class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input id="patient-search-input" type="search" oninput="filterPatientRecords()"
+              placeholder="Search lab reports, prescriptions, or invoices..."
+              aria-label="Search personal health records"
+              class="w-full pl-9 pr-3 py-1.5 rounded-md border border-border bg-surface text-body-sm text-on-surface placeholder:text-text-muted focus:border-primary-deep focus:bg-surface-card focus:ring-1 focus:ring-primary-deep">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 relative">
+          <button id="btn-notifications" type="button" aria-label="Notifications"
+            class="relative inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-card text-text-muted border border-border hover:bg-light-aqua hover:text-primary-deep transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span id="notifications-dot"
+              class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-deep"></span>
+          </button>
+          <div id="notifications-panel"
+            class="hidden absolute right-0 top-12 w-80 bg-surface-card border border-border rounded-lg shadow-lg z-40 overflow-hidden">
+            <div class="px-3.5 py-2.5 border-b border-border flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">Notifications</span>
+              <button type="button" onclick="MedTrackAPI.markAllNotificationsRead()"
+                class="text-label-md text-primary-deep hover:underline">Mark all read</button>
+            </div>
+            <div id="notifications-list" class="max-h-72 overflow-y-auto"></div>
+          </div>
+
+          <button id="btn-header-settings" type="button" aria-label="Account settings"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-card text-text-muted border border-border hover:bg-light-aqua hover:text-primary-deep transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">tune</span>
+          </button>
+          <div class="h-6 w-px bg-border mx-1 hidden sm:block"></div>
+          <div class="flex items-center gap-2.5">
+            <div id="user-initials"
+              class="w-8 h-8 rounded-full bg-light-aqua border border-primary flex items-center justify-center text-primary-deep font-semibold text-label-md">
+              CH</div>
+            <div class="hidden sm:flex flex-col">
+              <span id="user-name" class="font-label text-label-lg text-on-surface leading-tight">Clara Henderson</span>
+              <span id="user-subtitle" class="font-label text-label-md text-text-muted leading-tight">Patient
+                #MT-4092</span>
+            </div>
+            <button id="btn-sign-out" type="button" title="Sign Out"
+              class="ml-1 p-1.5 rounded-md text-text-muted hover:bg-error-container hover:text-error">
+              <span class="material-symbols-outlined text-[18px]">logout</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- TAB: DASHBOARD -->
+        <div id="tab-dashboard" class="pt-tab flex flex-col gap-6">
+          <section
+            class="rounded-2xl workspace-intro text-white p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <div
+                class="inline-flex items-center gap-2 self-start px-2.5 py-0.5 rounded-full bg-white/15 text-label-sm font-medium">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span>Personal Health Portal</span>
+              </div>
+              <h1 class="font-headline text-headline-lg text-white tracking-tight">Welcome to Your Health Portal</h1>
+              <p class="font-body text-body-sm text-white/80">Track appointments, lab reports, active prescriptions, and
+                ask the AI Report Assistant.</p>
+            </div>
+            <button type="button" onclick="openBookApptModal()"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-soft-teal font-label text-label-lg font-semibold shadow-sm transition-all">
+              <span class="material-symbols-outlined text-[18px]">calendar_add_on</span>
+              <span>Book Appointment</span>
+            </button>
+          </section>
+
+          <!-- 4 Patient Summary Cards -->
+          <section aria-label="Patient summary metrics"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <article onclick="switchPatientTab('appointments')"
+              class="cursor-pointer h-full bg-surface-card border border-border hover:border-primary hover:bg-light-aqua/20 transition-colors rounded-lg p-4 shadow-sm flex flex-col justify-between gap-2">
+              <header class="flex items-center justify-between"><span
+                  class="font-label text-label-md text-text-muted">Upcoming Appointments</span><span
+                  class="material-symbols-outlined text-[18px] text-primary-deep">event</span></header>
+              <p id="pkpi-appts" class="font-headline text-headline-lg text-on-surface tabular-nums">2</p>
+              <span id="pkpi-appts-sub" class="font-body text-body-sm text-text-muted">Next: 30 Nov · Dr. Elena
+                Vance</span>
+            </article>
+            <article onclick="switchPatientTab('reports')"
+              class="cursor-pointer h-full bg-surface-card border border-border hover:border-primary hover:bg-light-aqua/20 transition-colors rounded-lg p-4 shadow-sm flex flex-col justify-between gap-2">
+              <header class="flex items-center justify-between"><span
+                  class="font-label text-label-md text-text-muted">Recent Reports</span><span
+                  class="material-symbols-outlined text-[18px] text-primary-deep">lab_profile</span></header>
+              <p id="pkpi-reports" class="font-headline text-headline-lg text-on-surface tabular-nums">3</p>
+              <span id="pkpi-reports-sub" class="font-body text-body-sm text-text-muted">Latest: CBC &amp; CRP (27
+                Nov)</span>
+            </article>
+            <article onclick="switchPatientTab('prescriptions')"
+              class="cursor-pointer h-full bg-surface-card border border-border hover:border-primary hover:bg-light-aqua/20 transition-colors rounded-lg p-4 shadow-sm flex flex-col justify-between gap-2">
+              <header class="flex items-center justify-between"><span
+                  class="font-label text-label-md text-text-muted">Active Prescriptions</span><span
+                  class="material-symbols-outlined text-[18px] text-primary-deep">prescriptions</span></header>
+              <p id="pkpi-rx" class="font-headline text-headline-lg text-on-surface tabular-nums">1</p>
+              <span id="pkpi-rx-sub" class="font-body text-body-sm text-text-muted">—</span>
+            </article>
+            <article onclick="switchPatientTab('billing')"
+              class="cursor-pointer h-full bg-surface-card border border-border hover:border-primary hover:bg-light-aqua/20 transition-colors rounded-lg p-4 shadow-sm flex flex-col justify-between gap-2">
+              <header class="flex items-center justify-between"><span
+                  class="font-label text-label-md text-text-muted">Pending Payments</span><span
+                  class="material-symbols-outlined text-[18px] text-warning">payments</span></header>
+              <p id="pkpi-bills" class="font-headline text-headline-lg text-on-surface tabular-nums">$145.00</p>
+              <span id="pkpi-bills-sub" class="font-body text-body-sm text-text-muted">Due 05 Dec 2026</span>
+            </article>
+          </section>
+
+          <!-- Medical Records + AI Report Assistant -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <article
+              class="lg:col-span-7 bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col gap-4">
+              <header class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-title text-title-lg text-on-surface">Medical Records &amp; Lab Reports</h2>
+                  <p class="font-body text-body-sm text-text-muted">Verified clinical documents and diagnostic summaries
+                  </p>
+                </div>
+                <button type="button" onclick="switchPatientTab('reports')"
+                  class="font-label text-label-md text-primary-deep hover:underline">View archive</button>
+              </header>
+              <div class="w-full overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface border-b border-border">
+                    <tr>
+                      <th class="px-3 py-2.5 text-text-muted font-label text-label-md uppercase">Document</th>
+                      <th class="px-3 py-2.5 text-text-muted font-label text-label-md uppercase">Ordering Doctor</th>
+                      <th class="px-3 py-2.5 text-text-muted font-label text-label-md uppercase">Date</th>
+                      <th class="px-3 py-2.5 text-text-muted font-label text-label-md uppercase">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pt-dash-reports-tbody" class="divide-y divide-border"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- AI Report Assistant Chat -->
+            <article
+              class="lg:col-span-5 bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+              <header class="flex items-center justify-between border-b border-border pb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-md bg-light-aqua text-primary-deep flex items-center justify-center"><span
+                      class="material-symbols-outlined text-[18px]">smart_toy</span></div>
+                  <div>
+                    <h2 class="font-title text-title-lg text-on-surface">AI Report Assistant</h2>
+                    <p class="font-body text-body-sm text-text-muted">Plain-language lab report explanations</p>
+                  </div>
+                </div>
+              </header>
+              <div id="chat-thread" class="flex flex-col gap-3 flex-1 py-2 max-h-72 overflow-y-auto"></div>
+              <form class="flex items-center gap-2 pt-3 border-t border-border"
+                onsubmit="sendPatientMessage(event, 'chat-input')">
+                <input id="chat-input" type="text" placeholder="Ask about a lab value or prescription..."
+                  aria-label="Ask AI Report Assistant"
+                  class="flex-1 rounded-md border border-border bg-surface px-3 py-2 text-body-sm text-on-surface placeholder:text-text-muted focus:border-primary-deep focus:bg-surface-card focus:ring-1 focus:ring-primary-deep">
+                <button type="submit"
+                  class="inline-flex items-center justify-center px-3.5 py-2 rounded-md bg-primary text-on-primary hover:bg-soft-teal transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]">send</span>
+                </button>
+              </form>
+            </article>
+          </section>
+        </div>
+
+        <!-- TAB: MY PROFILE -->
+        <div id="tab-profile" class="pt-tab hidden flex flex-col gap-6">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">My Patient Profile</h1>
+            <p class="font-body text-body-md text-text-muted">Demographics, blood group, allergies, and emergency
+              contact.</p>
+          </div>
+          <form onsubmit="savePatientProfile(event)"
+            class="bg-surface-card border border-border rounded-lg p-6 shadow-sm max-w-2xl flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1"><label class="font-label text-label-md">Full Name</label><input
+                  id="prof-name" disabled
+                  class="rounded-md border border-border bg-surface-muted px-3 py-2 text-body-md"></div>
+              <div class="flex flex-col gap-1"><label class="font-label text-label-md">MRN &amp; Blood
+                  Group</label><input id="prof-mrn" disabled
+                  class="rounded-md border border-border bg-surface-muted px-3 py-2 text-body-md"></div>
+              <div class="flex flex-col gap-1"><label class="font-label text-label-md">Phone</label><input
+                  id="prof-phone" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md"></div>
+              <div class="flex flex-col gap-1"><label class="font-label text-label-md">Email</label><input
+                  id="prof-email" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md"></div>
+              <div class="flex flex-col gap-1 sm:col-span-2"><label class="font-label text-label-md">Known
+                  Allergies</label><input id="prof-allergies"
+                  class="rounded-md border border-border bg-surface px-3 py-2 text-body-md"></div>
+              <div class="flex flex-col gap-1 sm:col-span-2"><label class="font-label text-label-md">Emergency
+                  Contact</label><input id="prof-emergency"
+                  class="rounded-md border border-border bg-surface px-3 py-2 text-body-md"></div>
+            </div>
+            <button type="submit"
+              class="self-start px-4 py-2 rounded-md bg-primary-deep text-on-primary-deep text-label-lg">Update
+              Profile</button>
+          </form>
+        </div>
+
+        <!-- TAB: APPOINTMENTS -->
+        <div id="tab-appointments" class="pt-tab hidden flex flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="font-headline text-headline-lg text-on-surface">My Appointments</h1>
+              <p class="font-body text-body-md text-text-muted">Upcoming visits and consultation history.</p>
+            </div>
+            <button type="button" onclick="openBookApptModal()"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary text-label-lg"><span
+                class="material-symbols-outlined text-[18px]">calendar_add_on</span> Book Appointment</button>
+          </div>
+          <div class="bg-surface-card border border-border rounded-lg p-5 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface border-b border-border">
+                <tr>
+                  <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Doctor</th>
+                  <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Date &amp; Time</th>
+                  <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Reason</th>
+                  <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Status</th>
+                  <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Action</th>
+                </tr>
+              </thead>
+              <tbody id="pt-appts-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB: MEDICAL REPORTS -->
+        <div id="tab-reports" class="pt-tab hidden flex flex-col gap-6">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Medical Reports &amp; Lab Results</h1>
+            <p class="font-body text-body-md text-text-muted">Detailed lab parameter breakdowns and reference ranges.
+            </p>
+          </div>
+          <div id="pt-reports-detail-list" class="flex flex-col gap-4"></div>
+        </div>
+
+        <!-- TAB: PRESCRIPTIONS -->
+        <div id="tab-prescriptions" class="pt-tab hidden flex flex-col gap-6">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">My Prescriptions</h1>
+            <p class="font-body text-body-md text-text-muted">Active and past digital prescriptions from your care team.
+            </p>
+          </div>
+          <div id="pt-rx-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- TAB: AI ASSISTANT -->
+        <div id="tab-ai-assistant" class="pt-tab hidden flex flex-col gap-6">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">AI Report Assistant</h1>
+            <p class="font-body text-body-md text-text-muted">Ask questions about your lab results, prescriptions,
+              appointments, or billing.</p>
+          </div>
+          <div class="bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col gap-4 max-w-3xl">
+            <div id="chat-thread-full" class="flex flex-col gap-3 min-h-[260px] max-h-[420px] overflow-y-auto py-2">
+            </div>
+            <form class="flex items-center gap-2 pt-3 border-t border-border"
+              onsubmit="sendPatientMessage(event, 'chat-input-full')">
+              <input id="chat-input-full" type="text"
+                placeholder="Ask about your CRP, WBC, Azithromycin, or next appointment..."
+                class="flex-1 rounded-md border border-border bg-surface px-3 py-2 text-body-md">
+              <button type="submit"
+                class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg">Send</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB: MEDICAL HISTORY -->
+        <div id="tab-history" class="pt-tab hidden flex flex-col gap-6">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Medical History &amp; Consultations</h1>
+            <p class="font-body text-body-md text-text-muted">Chronological clinical visits, diagnoses, and vitals.</p>
+          </div>
+          <div id="pt-history-list" class="flex flex-col gap-4"></div>
+        </div>
+
+        <!-- TAB: BILLING -->
+        <div id="tab-billing" class="pt-tab hidden flex flex-col gap-6">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Billing &amp; Payments</h1>
+            <p class="font-body text-body-md text-text-muted">View hospital invoices and settle pending balances.</p>
+          </div>
+          <div class="bg-surface-card border border-border rounded-lg p-5 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface border-b border-border">
+                <tr>
+                  <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Invoice #</th>
+                  <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Description</th>
+                  <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Amount</th>
+                  <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Due Date</th>
+                  <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Status</th>
+                  <th class="px-4 py-2.5 text-label-md uppercase text-text-muted">Action</th>
+                </tr>
+              </thead>
+              <tbody id="pt-billing-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB: SETTINGS -->
+        <div id="tab-settings" class="pt-tab hidden flex flex-col gap-6">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Portal Settings</h1>
+            <p class="font-body text-body-md text-text-muted">Manage notification and portal preferences.</p>
+          </div>
+          <form onsubmit="savePatientSettings(event)"
+            class="bg-surface-card border border-border rounded-lg p-6 shadow-sm max-w-xl flex flex-col gap-4">
+            <label class="inline-flex items-center gap-2"><input id="pset-sms" type="checkbox" checked
+                class="rounded text-primary-deep"><span>SMS appointment reminders</span></label>
+            <label class="inline-flex items-center gap-2"><input id="pset-email" type="checkbox" checked
+                class="rounded text-primary-deep"><span>Email notifications when new lab reports are
+                uploaded</span></label>
+            <button type="submit"
+              class="self-start px-4 py-2 rounded-md bg-primary-deep text-on-primary-deep text-label-lg">Save
+              Preferences</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Book Appointment Modal -->
+  <div id="appt-modal" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface-card border border-border rounded-xl max-w-md w-full p-6 shadow-lg flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-title text-title-lg text-on-surface">Book New Appointment</h3>
+        <button type="button" onclick="closeBookApptModal()" class="p-1 text-text-muted hover:text-on-surface"><span
+            class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div class="flex flex-col gap-3">
+        <select id="ba-doctor" class="rounded-md border border-border bg-surface px-3 py-2 text-body-md"></select>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="ba-date" type="date"
+            class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">
+          <input title="UTC" id="ba-time" type="time" aria-label="Time in UTC" value="11:00"
+            class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">
+        </div>
+        <input id="ba-reason" placeholder="Reason for visit (e.g. Follow-up cough)"
+          class="rounded-md border border-border bg-surface px-3 py-2 text-body-md">
+        <button type="button" onclick="submitBookAppt()"
+          class="mt-2 px-4 py-2 rounded-md bg-primary-deep text-on-primary-deep text-label-lg">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    var currentUser = MedTrackAPI.requireAuth(['patient']);
+    var ptOverview = null;
+
+    if (currentUser) {
+      document.getElementById('user-initials').textContent = currentUser.initials || 'CH';
+      document.getElementById('user-name').textContent = currentUser.full_name;
+      document.getElementById('user-subtitle').textContent = currentUser.subtitle || 'Patient #MT-4092';
+      MedTrackAPI.wireGlobalShell({
+        role: 'patient',
+        onOpenSettings: function () { switchPatientTab('settings'); }
+      });
+      loadPatientPortal();
+    }
+
+    async function loadPatientPortal() {
+      var data = await MedTrackAPI.request('/api/patient/overview');
+      ptOverview = data;
+      document.getElementById('pset-sms').checked = data.preferences.smsReminders ?? true;
+      document.getElementById('pset-email').checked = data.preferences.emailReports ?? true;
+      var k = data.kpis;
+      document.getElementById('pkpi-appts').textContent = k.upcomingAppointments;
+      document.getElementById('pkpi-reports').textContent = k.recentReports;
+      document.getElementById('pkpi-rx').textContent = k.activePrescriptions;
+      document.getElementById('pkpi-bills').textContent = '$' + Number(k.pendingPayments).toFixed(2);
+      document.getElementById('pkpi-appts-sub').textContent='No upcoming visits';
+      document.getElementById('pkpi-reports-sub').textContent='No reports';
+      const activeRx = data.prescriptions.find(rx=>rx.status==='Active');
+      document.getElementById('pkpi-rx-sub').textContent=activeRx ? activeRx.diagnosis : 'No active prescriptions';
+      if (k.nextAppointment) {
+        var next = k.nextAppointment;
+        document.getElementById('pkpi-appts-sub').textContent = 'Next: ' + next.scheduled_date + ' · ' + next.doctor_name;
+      }
+      if (data.reports.length > 0) {
+        document.getElementById('pkpi-reports-sub').textContent = 'Latest: ' + data.reports[0].title + ' (' + data.reports[0].report_date + ')';
+      }
+      document.getElementById('pkpi-bills-sub').textContent = k.pendingPayments > 0 ? 'Due ' + data.invoices.filter(i=>i.status==='Pending').map(i=>i.due_date).sort()[0] : 'All invoices settled';
+
+      renderPatientDashReports(data.reports);
+      renderChatThreads(data.chatMessages);
+      renderProfile(data.patient);
+      renderPatientAppointments(data.appointments);
+      renderReportsDetail(data.reports);
+      renderPrescriptions(data.prescriptions);
+      renderHistory(data.consultations);
+      renderBilling(data.invoices);
+      if (document.getElementById('patient-search-input').value) filterPatientRecords();
+    }
+
+    function renderPatientDashReports(reports) {
+      document.getElementById('pt-dash-reports-tbody').innerHTML = reports.map(function (r) {
+        var cls = r.status === 'Normal' || r.status === 'Signed Off' ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container';
+        return '<tr class="hover:bg-surface cursor-pointer" onclick="switchPatientTab(\'reports\')">' +
+          '<td class="px-3 py-3 font-medium">' + MedTrackAPI.escapeHtml(r.title) + '</td>' +
+          '<td class="px-3 py-3 text-text-muted text-body-sm">' + MedTrackAPI.escapeHtml(r.doctor_name || 'Dr. Elena Vance') + '</td>' +
+          '<td class="px-3 py-3 text-text-muted tabular-nums text-body-sm">' + MedTrackAPI.escapeHtml(r.report_date) + '</td>' +
+          '<td class="px-3 py-3"><span class="inline-flex px-2 py-0.5 rounded ' + cls + ' text-label-sm">' + MedTrackAPI.escapeHtml(r.status) + '</span></td></tr>';
+      }).join('');
+    }
+
+    function renderChatThreads(messages) {
+      var html = messages.map(function (m) {
+        var isPt = m.sender === 'patient';
+        var formatted = MedTrackAPI.escapeHtml(m.message).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        return '<div class="' + (isPt ? 'self-end max-w-[85%] bg-light-aqua border border-primary/40 text-on-light-aqua' : 'self-start max-w-[90%] bg-surface border border-border text-on-surface') + ' rounded-lg px-3.5 py-2.5">' +
+          '<p class="font-body text-body-sm">' + formatted + '</p></div>';
+      }).join('');
+      document.getElementById('chat-thread').innerHTML = html;
+      document.getElementById('chat-thread-full').innerHTML = html;
+      var t1 = document.getElementById('chat-thread'); t1.scrollTop = t1.scrollHeight;
+      var t2 = document.getElementById('chat-thread-full'); t2.scrollTop = t2.scrollHeight;
+    }
+
+    async function sendPatientMessage(e, inputId) {
+      e.preventDefault();
+      var input = document.getElementById(inputId);
+      var text = input.value.trim();
+      if (!text) return;
+      var res = await MedTrackAPI.request('/api/patient/ai-chat', {
+        method: 'POST',
+        body: JSON.stringify({ message: text })
+      });
+      if (input.value.trim()===text) input.value='';
+      renderChatThreads(res.chatMessages);
+    }
+
+    function renderProfile(p) {
+      document.getElementById('prof-name').value = p.full_name;
+      document.getElementById('prof-mrn').value = p.mrn + ' · ' + p.blood_group;
+      document.getElementById('prof-phone').value = p.phone || '';
+      document.getElementById('prof-email').value = p.email || '';
+      document.getElementById('prof-allergies').value = p.allergies || '';
+      document.getElementById('prof-emergency').value = p.emergency_contact || '';
+    }
+
+    async function savePatientProfile(e) {
+      e.preventDefault();
+      await MedTrackAPI.request('/api/patient/profile', {
+        method: 'PATCH',
+        body: JSON.stringify({
+          phone: document.getElementById('prof-phone').value,
+          email: document.getElementById('prof-email').value,
+          allergies: document.getElementById('prof-allergies').value,
+          emergency_contact: document.getElementById('prof-emergency').value
+        })
+      });
+      MedTrackAPI.toast('Profile updated');
+      loadPatientPortal();
+    }
+
+    function renderPatientAppointments(appts) {
+      document.getElementById('pt-appts-tbody').innerHTML = appts.map(function (a) {
+        return '<tr class="hover:bg-surface"><td class="px-4 py-3 font-medium">' + MedTrackAPI.escapeHtml(a.doctor_name) + '</td>' +
+          '<td class="px-4 py-3 text-body-sm tabular-nums">' + MedTrackAPI.escapeHtml(a.scheduled_date) + ' · ' + MedTrackAPI.escapeHtml(a.scheduled_time) + '</td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(a.reason) + '</td>' +
+          '<td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-light-aqua text-primary-deep text-label-sm">' + MedTrackAPI.escapeHtml(a.status) + '</span></td>' +
+          '<td class="px-4 py-3">' + (a.status === 'Scheduled' ? '<button type="button" onclick="cancelAppt(' + a.id + ')" class="text-label-md text-error hover:underline">Cancel</button>' : '—') + '</td></tr>';
+      }).join('');
+    }
+
+    async function cancelAppt(id) {
+      await MedTrackAPI.request('/api/appointments/' + id, { method: 'PATCH', body: JSON.stringify({ status: 'Cancelled' }) });
+      MedTrackAPI.toast('Appointment cancelled');
+      loadPatientPortal();
+    }
+
+    function renderReportsDetail(reports) {
+      document.getElementById('pt-reports-detail-list').innerHTML = reports.map(function (r) {
+        var params = [];
+        try { params = JSON.parse(r.parameters_json || '[]'); } catch { }
+        return '<article class="bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col gap-3">' +
+          '<div class="flex items-center justify-between"><div><h3 class="font-title text-title-lg">' + MedTrackAPI.escapeHtml(r.title) + '</h3>' +
+          '<p class="text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(r.report_date) + ' · ' + MedTrackAPI.escapeHtml(r.summary_notes) + '</p></div>' +
+          MedTrackAPI.reportLink(r) + '<button type="button" data-title="' + MedTrackAPI.escapeHtml(r.title) + '" onclick="askAiAboutReport(this.dataset.title)"  class="px-3 py-1.5 rounded-md bg-light-aqua text-primary-deep text-label-md font-medium">Ask AI Assistant</button></div>' +
+          '<table class="w-full text-left border-collapse border border-border rounded"><thead class="bg-surface border-b border-border"><tr><th class="px-3 py-2 text-label-md text-text-muted">Parameter</th><th class="px-3 py-2 text-label-md text-text-muted">Result</th><th class="px-3 py-2 text-label-md text-text-muted">Reference</th><th class="px-3 py-2 text-label-md text-text-muted">Status</th></tr></thead><tbody class="divide-y divide-border">' +
+          params.map(function (p) {
+            return '<tr><td class="px-3 py-2 text-body-sm font-medium">' + MedTrackAPI.escapeHtml(p.parameter) + '</td><td class="px-3 py-2 text-body-sm ' + (p.abnormal ? 'text-error font-medium' : '') + '">' + MedTrackAPI.escapeHtml(p.result) + '</td><td class="px-3 py-2 text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(p.reference) + '</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded text-label-sm ' + (p.abnormal ? 'bg-error-container text-on-error-container' : 'bg-success-container text-on-success-container') + '">' + MedTrackAPI.escapeHtml(p.indicator) + '</span></td></tr>';
+          }).join('') + '</tbody></table></article>';
+      }).join('');
+    }
+
+    function askAiAboutReport(title) {
+      switchPatientTab('ai-assistant');
+      document.getElementById('chat-input-full').value = 'Can you explain my ' + title + ' results?';
+      document.getElementById('chat-input-full').focus();
+    }
+
+    function renderPrescriptions(list) {
+      document.getElementById('pt-rx-list').innerHTML = list.map(function (rx) {
+        var meds = [];
+        try { meds = JSON.parse(rx.medications_json || '[]'); } catch { }
+        var reasonSummary = rx.complaints
+          ? ('Symptoms: ' + rx.complaints + (rx.clinical_notes ? ' · ' + rx.clinical_notes : ''))
+          : (rx.clinical_notes || 'Confirmed by ' + (rx.doctor_name || 'your physician') + ' after clinical evaluation.');
+        return '<article class="bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col gap-3">' +
+          '<div class="flex items-center justify-between border-b border-border pb-2"><span class="font-title text-title-md text-primary-deep">' + MedTrackAPI.escapeHtml(rx.rx_code) + '</span><span class="text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(rx.issued_date) + '</span></div>' +
+          '<div class="p-3 rounded-lg bg-light-aqua/35 border border-primary/20 flex flex-col gap-1">' +
+          '<p class="text-body-sm font-semibold text-on-surface">Diagnosis: <span class="text-primary-deep">' + MedTrackAPI.escapeHtml(rx.diagnosis) + '</span></p>' +
+          '<p class="text-body-sm text-text-muted"><strong>Why diagnosed:</strong> ' + MedTrackAPI.escapeHtml(reasonSummary) + '</p>' +
+          '</div>' +
+          '<div class="flex flex-col gap-2">' + meds.map(function (m) {
+            var whyMed = m.reason || ('Targeted treatment prescribed for ' + rx.diagnosis + '.');
+            return '<div class="p-3 rounded bg-surface border border-border flex flex-col gap-1"><div class="flex justify-between gap-2"><div><p class="font-medium text-body-sm">' + MedTrackAPI.escapeHtml(m.name) + '</p><p class="text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(m.instructions || 'Take as directed by physician') + '</p></div><span class="text-label-md text-primary-deep shrink-0">' + MedTrackAPI.escapeHtml(m.duration || 'Standard') + '</span></div><p class="text-label-sm text-primary-deep"><strong>Why prescribed:</strong> ' + MedTrackAPI.escapeHtml(whyMed) + '</p></div>';
+          }).join('') + '</div></article>';
+      }).join('');
+    }
+
+    function renderHistory(consults) {
+      document.getElementById('pt-history-list').innerHTML = consults.map(function (c) {
+        var v = {};
+        try { v = JSON.parse(c.vitals_json || '{}'); } catch { }
+        return '<article class="bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col gap-2">' +
+          '<div class="flex items-center justify-between"><span class="font-title text-title-md">' + MedTrackAPI.escapeHtml(c.final_diagnosis_name || 'Clinical Consultation') + ' (' + MedTrackAPI.escapeHtml(c.final_diagnosis_code || 'Pending') + ')</span><span class="px-2 py-0.5 rounded bg-light-aqua text-primary-deep text-label-sm">' + MedTrackAPI.escapeHtml(c.status) + '</span></div>' +
+          '<p class="text-body-sm text-text-muted">Attending: ' + MedTrackAPI.escapeHtml(c.doctor_name) + ' · Vitals: BP ' + (v.bp || '—') + ', Temp ' + (v.temp || '—') + ', SpO2 ' + (v.spo2 || '—') + '</p>' +
+          '<p class="text-body-sm">' + MedTrackAPI.escapeHtml(c.complaints) + '</p></article>';
+      }).join('');
+    }
+
+    function renderBilling(invoices) {
+      document.getElementById('pt-billing-tbody').innerHTML = invoices.map(function (inv) {
+        var paid = inv.status === 'Paid';
+        return '<tr class="hover:bg-surface"><td class="px-4 py-3 font-mono text-body-sm">' + MedTrackAPI.escapeHtml(inv.invoice_code) + '</td>' +
+          '<td class="px-4 py-3 text-body-sm">' + MedTrackAPI.escapeHtml(inv.description) + '</td>' +
+          '<td class="px-4 py-3 font-medium tabular-nums">$' + Number(inv.amount).toFixed(2) + '</td>' +
+          '<td class="px-4 py-3 text-body-sm text-text-muted">' + MedTrackAPI.escapeHtml(inv.due_date) + '</td>' +
+          '<td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-label-sm ' + (paid ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container') + '">' + MedTrackAPI.escapeHtml(inv.status) + '</span></td>' +
+          '<td class="px-4 py-3">' + (!paid ? '<button type="button" onclick="payInvoice(' + inv.id + ')" class="px-3 py-1 rounded bg-primary text-on-primary text-label-md font-medium">Record demo payment</button>' : '<span class="text-body-sm text-text-muted">Paid ' + MedTrackAPI.escapeHtml(inv.paid_at) + '</span>') + '</td></tr>';
+      }).join('');
+    }
+
+    async function payInvoice(id) {
+      await MedTrackAPI.request('/api/billing/' + id + '/pay', { method: 'POST' });
+      MedTrackAPI.toast('Invoice marked paid. No funds were transferred.');
+      loadPatientPortal();
+    }
+
+    async function openBookApptModal() {
+      document.getElementById('ba-date').value=new Date(Date.now()+86400000).toISOString().slice(0,10);
+      var dData = await MedTrackAPI.request('/api/doctors');
+      document.getElementById('ba-doctor').innerHTML = dData.doctors.map(function (d) {
+        return '<option value="' + d.id + '">' + MedTrackAPI.escapeHtml(d.full_name) + ' (' + MedTrackAPI.escapeHtml(d.subtitle) + ')</option>';
+      }).join('');
+      document.getElementById('appt-modal').classList.remove('hidden');
+    }
+    function closeBookApptModal() {
+      document.getElementById('appt-modal').classList.add('hidden');
+    }
+    async function submitBookAppt() {
+      await MedTrackAPI.request('/api/appointments', {
+        method: 'POST',
+        body: JSON.stringify({
+          patient_id: ptOverview.patient.id,
+          doctor_id: Number(document.getElementById('ba-doctor').value),
+          scheduled_date: document.getElementById('ba-date').value,
+          scheduled_time: document.getElementById('ba-time').value,
+          reason: document.getElementById('ba-reason').value || 'Routine consultation'
+        })
+      });
+      closeBookApptModal();
+      MedTrackAPI.toast('Appointment booked!');
+      loadPatientPortal();
+    }
+
+    async function savePatientSettings(e) {
+      e.preventDefault();
+      await MedTrackAPI.request('/api/settings', {
+        method: 'PATCH',
+        body: JSON.stringify({
+          preferences: {
+            smsReminders: document.getElementById('pset-sms').checked,
+            emailReports: document.getElementById('pset-email').checked
+          }
+        })
+      });
+      MedTrackAPI.toast('Portal preferences saved');
+    }
+
+    function filterPatientRecords() {
+      if (!ptOverview) return;
+      if (!ptOverview) return;
+      const q = document.getElementById('patient-search-input').value.trim().toLowerCase();
+      const match = row=>Object.values(row).some(value=>String(value??'').toLowerCase().includes(q));
+      const reports=ptOverview.reports.filter(match);
+      renderPatientDashReports(reports);
+      renderReportsDetail(reports);
+      renderPrescriptions(ptOverview.prescriptions.filter(match));
+      renderBilling(ptOverview.invoices.filter(match));
+      renderHistory(ptOverview.consultations.filter(match));
+      renderPatientAppointments(ptOverview.appointments.filter(match));
+    }
+
+    function switchPatientTab(tab, e) {
+      if (e) e.preventDefault();
+      document.querySelectorAll('.pt-tab').forEach(function (el) { el.classList.add('hidden'); });
+      var target = document.getElementById('tab-' + tab);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(function (link) {
+        var isMatch = link.getAttribute('data-nav') === tab;
+        if (isMatch) {
+          link.className = 'nav-link nav-item nav-item-active flex items-center gap-3 px-3 py-2 rounded-md';
+        } else {
+          link.className = 'nav-link nav-item flex items-center gap-3 px-3 py-2 rounded-md';
+        }
+      });
+    }
+
+  </script>
+</body>
+
+</html>
