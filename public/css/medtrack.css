@@ -2,6 +2,7 @@
 @font-face{font-family:Symbols;src:url(/fonts/icons.woff2);font-display:block}
 :root{--ink:#102144;--teal:#214ed8;--line:#dee5f2;--muted:#50607c;--mist:#eaf0ff;--shadow:0 2px 5px #14264506,0 1px 2px #14264504;scroll-padding-top:76px}
 .material-symbols-outlined{font:normal 20px/1 Symbols;display:inline-block;white-space:nowrap;width:1em;height:1em;flex:none;vertical-align:middle;overflow:hidden}
+html,body{overscroll-behavior-x:none}
 body{background:#f5f7fc;overflow-wrap:anywhere}
 .flex>*,.grid>*{min-width:0}
 button,a,input,textarea,select,[role=button]{transition:background-color .16s,border-color .16s,box-shadow .16s,color .16s}

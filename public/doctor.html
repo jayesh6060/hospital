@@ -927,6 +927,7 @@
         role: 'doctor',
         onOpenSettings: function () { switchDoctorTab('settings'); }
       });
+      var docTabHistory = MedTrackAPI.bindTabHistory('dashboard', switchDoctorTab);
       initDoctorWorkspace();
     }
 
@@ -951,7 +952,11 @@
         loadConsultationIntoUI(ov.consultations.find(c=>c.status!=='Completed' && c.doctor_id===currentUser.id) || ov.consultations[0]);
       }
       renderConsultQueue(ov.schedule || []);
-      loadDoctorDashboardTab();
+      if (typeof docTabHistory !== 'undefined' && docTabHistory.initialTab && docTabHistory.initialTab !== 'dashboard') {
+        switchDoctorTab(docTabHistory.initialTab, null, true);
+      } else {
+        loadDoctorDashboardTab();
+      }
     }
 
     function renderConsultQueue(appts) {
@@ -1618,11 +1623,16 @@
     }
     function prevStep() { if (currentStep > 1) goToStep(currentStep - 1); }
 
-    function switchDoctorTab(tab, e) {
+    function switchDoctorTab(tab, e, fromHistory) {
       if (e) e.preventDefault();
-      document.querySelectorAll('.doc-tab').forEach(function (el) { el.classList.add('hidden'); });
       var target = document.getElementById('tab-' + tab);
+      if (!target) {
+        tab = 'dashboard';
+        target = document.getElementById('tab-dashboard');
+      }
+      document.querySelectorAll('.doc-tab').forEach(function (el) { el.classList.add('hidden'); });
       if (target) target.classList.remove('hidden');
+      if (typeof docTabHistory !== 'undefined') docTabHistory.sync(tab, fromHistory);
 
       document.getElementById('doctor-kpi-strip').classList.toggle('hidden', tab !== 'consultation');
       var heroEl = document.getElementById('doctor-hero-banner');

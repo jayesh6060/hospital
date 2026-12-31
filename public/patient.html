@@ -461,6 +461,10 @@
         role: 'patient',
         onOpenSettings: function () { switchPatientTab('settings'); }
       });
+      var ptTabHistory = MedTrackAPI.bindTabHistory('dashboard', switchPatientTab);
+      if (ptTabHistory.initialTab !== 'dashboard') {
+        switchPatientTab(ptTabHistory.initialTab, null, true);
+      }
       loadPatientPortal();
     }
 
@@ -700,11 +704,16 @@
       renderPatientAppointments(ptOverview.appointments.filter(match));
     }
 
-    function switchPatientTab(tab, e) {
+    function switchPatientTab(tab, e, fromHistory) {
       if (e) e.preventDefault();
-      document.querySelectorAll('.pt-tab').forEach(function (el) { el.classList.add('hidden'); });
       var target = document.getElementById('tab-' + tab);
+      if (!target) {
+        tab = 'dashboard';
+        target = document.getElementById('tab-dashboard');
+      }
+      document.querySelectorAll('.pt-tab').forEach(function (el) { el.classList.add('hidden'); });
       if (target) target.classList.remove('hidden');
+      if (typeof ptTabHistory !== 'undefined') ptTabHistory.sync(tab, fromHistory);
 
       document.querySelectorAll('.nav-link').forEach(function (link) {
         var isMatch = link.getAttribute('data-nav') === tab;

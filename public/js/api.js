@@ -272,11 +272,31 @@ window.MedTrackAPI = (function () {
       toast(event.reason.message,'error');
     }
   });
+  function bindTabHistory(defaultTab, onTabChange) {
+    function getHashTab() {
+      return (window.location.hash || '').replace(/^#/, '').trim();
+    }
+    function sync(tab, fromHistory) {
+      if (!fromHistory && tab && getHashTab() !== tab) {
+        history.pushState({ tab: tab }, '', '#' + tab);
+      }
+    }
+    window.addEventListener('popstate', function () {
+      var tab = getHashTab() || defaultTab;
+      onTabChange(tab, null, true);
+    });
+    var initial = getHashTab() || defaultTab;
+    if (!getHashTab()) {
+      history.replaceState({ tab: initial }, '', '#' + initial);
+    }
+    return { sync: sync, initialTab: initial };
+  }
+
   window.addEventListener('pageshow',event=>{
     if (event.persisted && document.getElementById('sidebar')) location.reload();
   });
   return {
-    reportLink,downloadReport,
+    reportLink,downloadReport,bindTabHistory,
     getToken: getToken,
     getUser: getUser,
     setSession: setSession,

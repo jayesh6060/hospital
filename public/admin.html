@@ -602,14 +602,24 @@
         role: 'admin',
         onOpenSettings: function () { switchAdminTab('settings'); }
       });
-      loadAdminDashboard();
+      var adminTabHistory = MedTrackAPI.bindTabHistory('dashboard', switchAdminTab);
+      if (adminTabHistory.initialTab !== 'dashboard') {
+        switchAdminTab(adminTabHistory.initialTab, null, true);
+      } else {
+        loadAdminDashboard();
+      }
     }
 
-    function switchAdminTab(tab, e) {
+    function switchAdminTab(tab, e, fromHistory) {
       if (e) e.preventDefault();
-      document.querySelectorAll('.admin-tab').forEach(function (el) { el.classList.add('hidden'); });
       var target = document.getElementById('tab-' + tab);
+      if (!target) {
+        tab = 'dashboard';
+        target = document.getElementById('tab-dashboard');
+      }
+      document.querySelectorAll('.admin-tab').forEach(function (el) { el.classList.add('hidden'); });
       if (target) target.classList.remove('hidden');
+      if (typeof adminTabHistory !== 'undefined') adminTabHistory.sync(tab, fromHistory);
 
       document.querySelectorAll('.nav-link').forEach(function (link) {
         var isMatch = link.getAttribute('data-nav') === tab;
